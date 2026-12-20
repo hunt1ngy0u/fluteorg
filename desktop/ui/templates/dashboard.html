@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% block title %}fluteorg{% endblock %}
+{% block header %}{{ fl_t('nav_home') }}{% endblock %}
+
+{% block body %}
+{% from '_icons.html' import fl_icon with context %}
+
+<div class="fl-home">
+
+  <div class="fl-greeting">
+    <h2>{{ fl_t('home_welcome') }}</h2>
+    {% if language_name %}<span class="fl-chip">{{ fl_t('home_studying', language=language_name) }}</span>{% endif %}
+  </div>
+
+  {% if not have_languages %}
+  <section class="fl-card fl-empty">
+    <div class="fl-empty-icon">{{ fl_icon('languages') }}</div>
+    <h3>{{ fl_t('empty_lang_title') }}</h3>
+    <p>{{ fl_t('empty_lang_body') }}</p>
+    <a class="fl-btn fl-btn-primary" href="/language/new">{{ fl_icon('plus') }}{{ fl_t('add_language') }}</a>
+  </section>
+
+  {% elif not have_books %}
+  <section class="fl-card fl-empty">
+    <div class="fl-empty-icon">{{ fl_icon('book-open-text') }}</div>
+    <h3>{{ fl_t('empty_title') }}</h3>
+    <p>{{ fl_t('empty_body') }}</p>
+    <a class="fl-btn fl-btn-primary" href="/book/new">{{ fl_icon('plus') }}{{ fl_t('add_text') }}</a>
+  </section>
+
+  {% else %}
+
+  {% if continue_book %}
+  <section class="fl-hero" aria-labelledby="fl-hero-title">
+    <p class="fl-hero-label">{{ fl_t('continue_title') }}</p>
+    <h3 id="fl-hero-title">{{ continue_book.title }}</h3>
+    <p class="fl-hero-meta">{{ continue_book.language }} · {{ fl_t('page_of', cur=continue_book.page, total=continue_book.pages) }}</p>
+    <div class="fl-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ continue_book.percent }}" aria-label="{{ fl_t('page_of', cur=continue_book.page, total=continue_book.pages) }}">
+      <span style="width: {{ continue_book.percent }}%"></span>
+    </div>
+    <a class="fl-btn fl-btn-light" href="/read/{{ continue_book.id }}">{{ fl_t('continue_btn') }}{{ fl_icon('arrow-right') }}</a>
+  </section>
+  {% elif tutorial_book_id %}
+  <section class="fl-hero">
+    <p class="fl-hero-label">{{ fl_t('tutorial_title') }}</p>
+    <h3>{{ fl_t('tutorial_body') }}</h3>
+    <a class="fl-btn fl-btn-light" href="/read/{{ tutorial_book_id }}">{{ fl_t('tutorial_btn') }}{{ fl_icon('arrow-right') }}</a>
+  </section>
+  {% endif %}
+
+  <ul class="fl-stats">
+    {% for key, icon in [('learning','book-open'),('review','refresh-cw'),('known','check'),('mastered','badge-check')] %}
+    <li class="fl-stat fl-stat-{{ key }}">
+      <span class="fl-stat-icon">{{ fl_icon(icon) }}</span>
+      <span class="fl-stat-label">{{ fl_t('status_' ~ key) }}</span>
+      <span class="fl-stat-count">{{ '{:,}'.format(counts[key]) }}</span>
+      <span class="fl-sr">{{ fl_t('words_count', n=counts[key]) }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <div class="fl-two-col">
+    <section class="fl-card" aria-labelledby="fl-activity-title">
+      <h3 id="fl-activity-title">{{ fl_t('activity_title') }}</h3>
+      {% if activity.total > 0 %}
+      <div class="fl-chart">
+        <canvas id="fl-activity" role="img" aria-label="{{ fl_t('activity_summary', n=activity.total) }}"></canvas>
+      </div>
+      <p class="fl-sr">{{ fl_t('activity_summary', n=activity.total) }}</p>
+      {% else %}
+      <p class="fl-muted">{{ fl_t('activity_empty') }}</p>
+      {% endif %}
+    </section>
+
+    <section class="fl-card" aria-labelledby="fl-recent-title">
+      <div class="fl-card-head">
+        <h3 id="fl-recent-title">{{ fl_t('recent_title') }}</h3>
+        <a class="fl-link" href="/texts">{{ fl_t('view_all') }}</a>
+      </div>
+      <ul class="fl-recent">
+        {% for b in recent_books %}
+        <li>
+          <a href="/read/{{ b.id }}">
+            <span class="fl-recent-title">{{ b.title }}</span>
+            <span class="fl-recent-meta">{{ b.language }} · {% if b.opened %}{{ b.percent }}%{% else %}{% if b.pages == 1 %}{{ fl_t('page_one') }}{% else %}{{ fl_t('pages_count', n=b.pages) }}{% endif %}{% endif %}</span>
+          </a>
+        </li>
+        {% else %}
+        <li class="fl-muted">{{ fl_t('empty_body') }}</li>
+        {% endfor %}
+      </ul>
+      <a class="fl-btn fl-btn-secondary" href="/book/new">{{ fl_icon('plus') }}{{ fl_t('add_text') }}</a>
+    </section>
+  </div>
+
+  {% endif %}
+</div>
+
+{% if have_books and activity.total > 0 %}
+<script type="text/javascript" src="{{ url_for('fluteorg_ui.static', filename='vendor/chartjs/4.6.3/chart.umd.min.js') }}"></script>
+<script type="text/javascript">
+  (function () {
+    var data = {{ activity | tojson }};
+    var chart = null;
+    function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+    function draw() {
+      if (chart) { chart.destroy(); }
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      chart = new Chart(document.getElementById('fl-activity'), {
+        type: 'bar',
+        data: {
+          labels: data.labels.map(function (d) { return new Date(d + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' }); }),
+          datasets: [{ data: data.values, backgroundColor: css('--brand-accent'), borderRadius: 6 }]
+        },
+        options: {
+          animation: reduce ? false : { duration: 200 },
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: css('--text-muted'), maxRotation: 0, autoSkip: true, maxTicksLimit: 7 }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { color: css('--text-muted'), precision: 0 }, grid: { color: css('--border') } }
+          }
+        }
+      });
+    }
+    draw();
+    document.addEventListener('fl-theme-changed', draw);
+  })();
+</script>
+{% endif %}
+{% endblock %}

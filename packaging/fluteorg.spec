@@ -15,6 +15,7 @@ for dirpath, dirnames, filenames in os.walk(os.path.join(ROOT, "lute")):
         rel = os.path.relpath(dirpath, ROOT).replace(os.sep, "/")
         datas.append((KEEP, rel))
 datas += [(os.path.join(ROOT, "desktop", "ui", "static"), "desktop/ui/static")]
+datas += [(os.path.join(ROOT, "desktop", "ui", "templates"), "desktop/ui/templates")]
 datas += [(os.path.join(ROOT, "packaging", "icons", "fluteorg.png"), "icons")]
 
 hidden = collect_submodules("lute") + collect_submodules("webview")

@@ -18,7 +18,7 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       # Lute's language definitions are a git submodule over ssh; fetch them over https instead.
       - name: Fetch language definitions
@@ -30,7 +30,7 @@ jobs:
             git -C lute/db/language_defs checkout "$LANGDEFS_SHA"
           fi
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -58,7 +58,7 @@ jobs:
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" packaging\fluteorg.iss
           Move-Item packaging\Output\*.exe dist\
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: fluteorg-windows-installer
           path: dist/*.exe

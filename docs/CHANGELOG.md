@@ -10,3 +10,6 @@
 - feat: Help menu item to open the log folder.
 - build: one-folder PyInstaller bundle (about 108 MB on Linux).
 - build: GitHub Actions workflow builds, tests and packages the Windows installer (.exe) and runs the packaged app's selftest. macOS (.dmg) and Linux (.deb) are paused for now; `packaging/linux/build_deb.sh` is kept for later. (F-INS-01)
+- feat: new look (M2, first slice): sidebar and topbar on every page, light and dark theme, new Home page with "Continue reading", word-status cards, 14-day activity chart and recent texts. The old book list is now "My texts". (F-DASH-01, F-DASH-02, F-DASH-03, F-SET-01)
+- feat: fonts, icons and charts are bundled; no internet needed to display any page.
+- build: CI actions updated to versions that run on Node 24 (checkout v6, setup-python v6, upload-artifact v7).

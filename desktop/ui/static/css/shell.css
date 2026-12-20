@@ -1,0 +1,143 @@
+/* fluteorg app shell and Home page. Values come from tokens.css only. */
+
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("../fonts/literata-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+
+:root { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+body.fl-body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+
+:focus-visible { outline: 2px solid var(--brand-600); outline-offset: 2px; }
+
+.fl-skip { position: absolute; left: -999px; top: 8px; background: var(--surface); color: var(--text); padding: 8px 12px; border-radius: var(--radius-control); z-index: 100; }
+.fl-skip:focus { left: 8px; }
+.fl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- Shell ---- */
+.fl-shell { display: grid; grid-template-columns: var(--sidebar-w) 1fr; min-height: 100vh; transition: grid-template-columns var(--dur-panel) var(--ease); }
+.fl-shell[data-collapsed="true"] { grid-template-columns: var(--sidebar-w-collapsed) 1fr; }
+
+.fl-sidebar { position: sticky; top: 0; height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 16px 12px; background: var(--surface); border-right: 1px solid var(--border); overflow: hidden; }
+.fl-brand { display: flex; align-items: center; gap: 12px; padding: 4px 6px; color: var(--text); text-decoration: none; font-weight: 700; font-size: var(--text-lg); }
+.fl-brand img { border-radius: 10px; flex: none; }
+.fl-nav { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.fl-nav-item { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 12px; border-radius: var(--radius-control); color: var(--text-muted); text-decoration: none; font-weight: 500; transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.fl-nav-item:hover { background: var(--surface-2); color: var(--text); }
+.fl-nav-item.is-active { background: var(--surface-2); color: var(--brand-600); font-weight: 600; }
+.fl-collapse { margin-top: auto; }
+
+.fl-shell[data-collapsed="true"] .fl-brand-text,
+.fl-shell[data-collapsed="true"] .fl-nav-label { display: none; }
+.fl-shell[data-collapsed="true"] .fl-nav-item { justify-content: center; padding: 0; }
+
+@media (max-width: 1100px) {
+  .fl-shell, .fl-shell[data-collapsed="false"] { grid-template-columns: var(--sidebar-w-collapsed) 1fr; }
+  .fl-brand-text, .fl-nav-label { display: none; }
+  .fl-nav-item { justify-content: center; padding: 0; }
+  .fl-collapse { display: none; }
+}
+
+.fl-main { min-width: 0; display: flex; flex-direction: column; }
+.fl-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px; }
+.fl-page-title { margin: 0; font-size: var(--text-xl); line-height: 1.3; font-weight: 700; }
+.fl-content { flex: 1; padding: 0 32px 48px; max-width: 1200px; width: 100%; box-sizing: border-box; margin: 0 auto; }
+.fl-content:focus { outline: none; }
+
+.fl-iconbtn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface); color: var(--text-muted); cursor: pointer; transition: background var(--dur-fast) var(--ease); }
+.fl-iconbtn:hover { background: var(--surface-2); color: var(--text); }
+
+/* Icons: Lucide SVGs drawn as a mask so they follow the text color. */
+.fl-icon { display: inline-block; flex: none; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+
+/* Old Lute pages live inside a calm, always-readable surface for now. */
+.fl-legacy { background: #ffffff; color: #1a1a1a; border: 1px solid var(--border); border-radius: var(--radius-card); padding: 24px; margin-bottom: 32px; color-scheme: light; overflow-x: auto; }
+.fl-legacy .container { width: 100%; }
+
+/* ---- Home ---- */
+.fl-page { display: block; }
+.fl-home { display: flex; flex-direction: column; gap: 24px; }
+.fl-greeting { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.fl-greeting h2 { margin: 0; font-size: var(--text-2xl); line-height: 1.2; }
+.fl-chip { display: inline-flex; align-items: center; padding: 2px 12px; border-radius: 999px; background: var(--surface-2); color: var(--text); font-size: var(--text-sm); font-weight: 500; border: 1px solid var(--border); }
+.fl-muted { color: var(--text-muted); }
+
+.fl-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 24px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.05); }
+.fl-card h3 { margin: 0 0 16px; font-size: var(--text-lg); }
+.fl-card-head { display: flex; justify-content: space-between; align-items: baseline; }
+.fl-link { color: var(--brand-600); font-weight: 600; font-size: var(--text-sm); text-decoration: none; }
+.fl-link:hover { text-decoration: underline; }
+
+.fl-hero { background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); color: var(--on-hero); border-radius: var(--radius-card); padding: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.fl-hero h3 { margin: 0; font-size: var(--text-xl); line-height: 1.3; }
+.fl-hero-label { margin: 0; font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.fl-hero-meta { margin: 0 0 8px; font-size: var(--text-sm); }
+.fl-progress { width: 100%; max-width: 480px; height: 8px; border-radius: 999px; background: rgb(255 255 255 / 0.28); overflow: hidden; margin-bottom: 12px; }
+.fl-progress span { display: block; height: 100%; background: #ffffff; border-radius: 999px; }
+
+.fl-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: var(--radius-control); font-weight: 600; font-size: var(--text-base); text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: background var(--dur-fast) var(--ease); }
+.fl-btn-primary { background: var(--brand-600); color: #ffffff; }
+.fl-btn-primary:hover { background: var(--brand-700); }
+:root[data-theme="dark"] .fl-btn-primary { color: #12142a; }
+.fl-btn-light { background: #ffffff; color: #2b3180; }
+.fl-btn-light:hover { background: #eef1fa; }
+.fl-btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+.fl-btn-secondary:hover { background: var(--surface-2); }
+
+.fl-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.fl-stat { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "icon label" "count count"; align-items: center; column-gap: 8px; row-gap: 4px; padding: 16px; border-radius: var(--radius-card); }
+.fl-stat-icon { grid-area: icon; display: inline-flex; }
+.fl-stat-label { grid-area: label; font-weight: 600; font-size: var(--text-sm); }
+.fl-stat-count { grid-area: count; font-size: var(--text-2xl); font-weight: 700; line-height: 1.2; }
+.fl-stat-learning { background: var(--status-learning-bg); color: var(--status-learning-fg); }
+.fl-stat-review { background: var(--status-review-bg); color: var(--status-review-fg); }
+.fl-stat-known { background: var(--status-known-bg); color: var(--status-known-fg); }
+.fl-stat-mastered { background: var(--status-mastered-bg); color: var(--status-mastered-fg); }
+
+.fl-two-col { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; }
+.fl-two-col .fl-card { display: flex; flex-direction: column; }
+.fl-chart { position: relative; flex: 1; min-height: 240px; }
+.fl-recent { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; }
+.fl-recent li { border-bottom: 1px solid var(--border); }
+.fl-recent li:last-child { border-bottom: 0; }
+.fl-recent a { display: flex; flex-direction: column; padding: 12px 0; color: var(--text); text-decoration: none; }
+.fl-recent a:hover .fl-recent-title { color: var(--brand-600); }
+.fl-recent-title { font-weight: 600; }
+.fl-recent-meta { font-size: var(--text-sm); color: var(--text-muted); }
+
+.fl-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 64px 24px; }
+.fl-empty h3 { margin: 0; font-size: var(--text-xl); }
+.fl-empty p { margin: 0 0 16px; max-width: 420px; color: var(--text-muted); }
+.fl-empty-icon .fl-icon { width: 48px; height: 48px; color: var(--brand-accent); }
+
+@media (max-width: 1100px) {
+  .fl-stats { grid-template-columns: repeat(2, 1fr); }
+  .fl-two-col { grid-template-columns: 1fr; }
+  .fl-topbar { padding: 16px 24px; }
+  .fl-content { padding: 0 24px 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-shell, .fl-nav-item, .fl-btn, .fl-iconbtn { transition: none; }
+}
+
+/* Lute's old stylesheet colors every link:link / :visited.  Those selectors are
+   more specific than a class, so restate the colors for our own links. */
+a.fl-brand:link, a.fl-brand:visited { color: var(--text); }
+a.fl-nav-item:link, a.fl-nav-item:visited { color: var(--text-muted); }
+a.fl-nav-item:hover { color: var(--text); }
+a.fl-nav-item.is-active:link, a.fl-nav-item.is-active:visited { color: var(--brand-600); }
+a.fl-link:link, a.fl-link:visited { color: var(--brand-600); }
+.fl-recent a:link, .fl-recent a:visited { color: var(--text); }
+a.fl-btn-primary:link, a.fl-btn-primary:visited { color: #ffffff; }
+:root[data-theme="dark"] a.fl-btn-primary:link, :root[data-theme="dark"] a.fl-btn-primary:visited { color: #12142a; }
+a.fl-btn-light:link, a.fl-btn-light:visited { color: #2b3180; }
+a.fl-btn-secondary:link, a.fl-btn-secondary:visited { color: var(--text); }

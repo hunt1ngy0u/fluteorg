@@ -82,7 +82,7 @@ Semua warna didefinisikan sebagai token CSS. Komponen tidak boleh memakai nilai 
 
 | Token | Light | Dark | Penggunaan |
 |---|---|---|---|
-| `--brand-600` | `#4656AC` | `#7C8BEA` | Tombol utama, link, fokus |
+| `--brand-600` | `#4656AC` | `#7E8DEC` | Tombol utama, link, fokus |
 | `--brand-700` | `#363C98` | `#9CA8F2` | Hover tombol utama |
 | `--brand-accent` | `#36A6CA` | `#5FC8E4` | Aksen, progres, highlight |
 | `--brand-gradient` | indigo → cyan | indigo → cyan (lebih gelap) | Hero, header kecil, ikon aplikasi |
@@ -397,3 +397,11 @@ Sebelum menganggap tampilan selesai:
 3. Apakah ingin dukungan layar sentuh di MVP?
 4. Apakah Literata cukup untuk bahasa yang didukung, atau perlu font tambahan untuk aksara non-Latin?
 5. Setuju dengan palet status dari 3.2, atau mau versi yang lebih netral?
+
+---
+
+## Catatan revisi (implementasi M2)
+
+- Dark `--brand-600` diubah dari `#7C8BEA` ke `#7E8DEC`: kontras di atas `--surface-2` naik dari 4,46:1 ke 4,57:1 (batas WCAG AA 4,5:1). Dicek otomatis oleh `tests/unit/desktop/test_tokens.py`.
+- Ditambahkan token `--hero-from`, `--hero-to`, `--on-hero` untuk kartu "Lanjutkan membaca". Gradien merek penuh (indigo ke cyan) tidak dipakai di belakang teks karena cyan terang tidak memenuhi kontras dengan teks putih.
+- Tailwind dan DaisyUI belum dipakai pada irisan pertama ini: Beranda dan kerangka memakai CSS biasa di atas `tokens.css`. Lihat `docs/adr/0003-ui-layer.md`.

@@ -18,6 +18,9 @@
   --status-known-bg: #bfdbfe;    --status-known-fg: #1e3a8a;
   --status-mastered-bg: #ddd6fe; --status-mastered-fg: #3b0764;
 
+  --hero-from: #2b3180; --hero-to: #336daf; --on-hero: #ffffff;
+  --sidebar-w: 232px; --sidebar-w-collapsed: 64px;
+
   --success: #047857; --warning: #b45309; --danger: #b91c1c; --info: #1d4ed8;
 
   --font-ui: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
@@ -32,7 +35,7 @@
 }
 
 :root[data-theme="dark"] {
-  --brand-600: #7c8bea; --brand-700: #9ca8f2; --brand-accent: #5fc8e4;
+  --brand-600: #7e8dec; --brand-700: #9ca8f2; --brand-accent: #5fc8e4;
   --bg: #12142a; --surface: #1c1f3a; --surface-2: #262a4a;
   --text: #e9ecfa; --text-muted: #a3a9c9; --border: #343961;
   --status-new-bg: #2b3350;      --status-new-fg: #cbd5e1;
@@ -40,6 +43,7 @@
   --status-review-bg: #12392e;   --status-review-fg: #6ee7b7;
   --status-known-bg: #1b2d52;    --status-known-fg: #93c5fd;
   --status-mastered-bg: #2e2452; --status-mastered-fg: #c4b5fd;
+  --hero-from: #1e2260; --hero-to: #285a96;
   --success: #34d399; --warning: #fbbf24; --danger: #f87171; --info: #93c5fd;
 }
 

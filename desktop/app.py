@@ -20,6 +20,7 @@ from lute.app_factory import create_app, data_initialization
 from lute.db import db
 
 from desktop import errors, i18n, instance, logs, paths, settings
+from desktop import ui
 from desktop.server import LocalServer
 
 log = logging.getLogger("fluteorg")
@@ -53,6 +54,15 @@ def write_lute_config(base):
     return path
 
 
+def build_flask_app(base, conf, lang):
+    "Lute core plus the fluteorg look; no server yet."
+    flask_app = create_app(str(write_lute_config(base)))
+    with flask_app.app_context():
+        data_initialization(db.session)
+    ui.install(flask_app, conf, lang)
+    return flask_app
+
+
 def bootstrap(base, guard, on_focus=None):
     """
     First run and normal start are the same path: create folders, settings,
@@ -63,10 +73,7 @@ def bootstrap(base, guard, on_focus=None):
     conf = settings.load_settings(paths.settings_file(base))
     lang = i18n.resolve_language(conf["language"])
 
-    flask_app = create_app(str(write_lute_config(base)))
-    with flask_app.app_context():
-        data_initialization(db.session)
-
+    flask_app = build_flask_app(base, conf, lang)
     instance.register_focus_route(flask_app, guard.token, on_focus or (lambda: None))
     server = LocalServer(flask_app)
     port = server.start()
@@ -130,10 +137,17 @@ def selftest(base):
         return 1
     try:
         rt = bootstrap(base, guard)
-        status = requests.get(rt.server.url, timeout=20).status_code
+        resp = requests.get(rt.server.url, timeout=20)
+        css = requests.get(rt.server.url + "fluteorg-static/css/shell.css", timeout=20)
+        shell = 'class="fl-shell"' in resp.text
         rt.server.stop()
-        print(f"selftest status={status} db_exists={(Path(base)/'lute.db').exists()}")
-        return 0 if status == 200 else 1
+        db_ok = (Path(base) / "lute.db").exists()
+        print(
+            f"selftest status={resp.status_code} shell={shell} "
+            f"css={css.status_code} db_exists={db_ok}"
+        )
+        ok = resp.status_code == 200 and shell and css.status_code == 200
+        return 0 if ok else 1
     finally:
         guard.release()
 

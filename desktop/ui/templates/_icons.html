@@ -1,0 +1,3 @@
+{% macro fl_icon(name) -%}
+<span class="fl-icon" style="--icon: url({{ url_for('fluteorg_ui.static', filename='icons/' ~ name ~ '.svg') }})" aria-hidden="true"></span>
+{%- endmacro %}

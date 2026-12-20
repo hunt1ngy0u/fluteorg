@@ -1,0 +1,149 @@
+<!doctype html>
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+  <title>{% block title %}fluteorg{% endblock %}</title>
+
+  <link rel="icon" href="{{ url_for('fluteorg_ui.static', filename='icon-512.png') }}" type="image/png"/>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/apple-touch-icon-57x57.png') }}" />
+  <link rel="apple-touch-icon" sizes="72x72" href="{{ url_for('static', filename='img/apple-touch-icon-72x72.png') }}" />
+  <link rel="apple-touch-icon" sizes="114x114" href="{{ url_for('static', filename='img/apple-touch-icon-114x114.png') }}" />
+  <link rel="apple-touch-startup-image" href="{{ url_for('static', filename='img/apple-touch-startup.png') }}" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+    
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='vendor/jquery/jquery-ui.css') }}" />
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='vendor/tagify/tagify.css') }}" />
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='vendor/tagify/tagify_overrides.css') }}" />
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='vendor/datatables/datatables.min.css') }}" />
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/styles.css') }}" />
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/player-styles.css') }}" />
+
+  <link rel="stylesheet" type="text/css" href="/theme/current">
+  <link rel="stylesheet" type="text/css" href="/theme/custom_styles">
+
+  {% block preloadassets %}{% endblock %}
+
+  <script type="text/javascript" src="{{ url_for('static', filename='vendor/jquery/jquery.js') }}" charset="utf-8"></script>
+  <script type="text/javascript" src="{{ url_for('static', filename='vendor/jquery/jquery.scrollTo.min.js') }}" charset="utf-8"></script>
+  <script type="text/javascript" src="{{ url_for('static', filename='vendor/jquery/jquery-ui.min.js') }}"  charset="utf-8"></script>
+  <script type="text/javascript" src="{{ url_for('static', filename='vendor/jquery/jquery.jeditable.mini.js') }}" charset="utf-8"></script>
+  <script type="text/javascript" src="{{ url_for('static', filename='vendor/tagify/tagify.min.js') }}" charset="utf-8"></script>
+  <script type="text/javascript" src="{{ url_for('static', filename='vendor/tagify/tagify.polyfills.min.js') }}" charset="utf-8"></script>
+  <script type="text/javascript" src="{{ url_for('static', filename='vendor/datatables/datatables.min.js') }}" charset="utf-8"></script>
+  <script type="text/javascript" src="{{ url_for('static', filename='vendor/datatables/datatables.button.download.js') }}" charset="utf-8"></script>
+  <script type="text/javascript" src="{{ url_for('static', filename='vendor/jquery/jquery.hoverIntent.js') }}" charset="utf-8"></script>
+
+  <!-- the "never_cache" calls a route defined in app_factory to never cache that particular .js file -->
+  <script type="text/javascript" src="/static/js/never_cache/lute-hotkey-utils.js" charset="utf-8"></script>
+  <script type="text/javascript" src="/static/js/never_cache/lute-popups.js" charset="utf-8"></script>
+  <script type="text/javascript" src="/static/js/never_cache/lute.js" charset="utf-8"></script>
+  <script type="text/javascript" src="/static/js/never_cache/lute-anki.js" charset="utf-8"></script>
+
+  <script type="text/javascript">
+    const LUTE_USER_SETTINGS = {{ user_settings | safe }}
+    const LUTE_USER_HOTKEYS = {{ user_hotkeys | safe }}
+  </script>
+
+  <script type="text/javascript">
+    /* Apply the theme before first paint so there is no flash. */
+    (function () {
+      var t = 'system';
+      try { t = localStorage.getItem('fl-theme') || '{{ fl_theme }}'; } catch (e) { t = '{{ fl_theme }}'; }
+      if (t === 'system') { t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" type="text/css" href="{{ url_for('fluteorg_ui.static', filename='css/tokens.css') }}" />
+  <link rel="stylesheet" type="text/css" href="{{ url_for('fluteorg_ui.static', filename='css/shell.css') }}" />
+
+</head>
+<body class="{{ 'fl-bare' if hide_top_menu else 'fl-body' }}">
+{% from '_icons.html' import fl_icon with context %}
+
+{% if not hide_top_menu %}
+<a class="fl-skip" href="#fl-content">{{ fl_t('skip') }}</a>
+<div class="fl-shell" id="fl-shell">
+  <aside class="fl-sidebar">
+    <a class="fl-brand" href="/">
+      <img src="{{ url_for('fluteorg_ui.static', filename='icon-512.png') }}" alt="" width="36" height="36">
+      <span class="fl-brand-text">fluteorg</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="fl-nav">
+        {% for item in fl_nav %}
+        <li>
+          <a class="fl-nav-item{% if item.active %} is-active{% endif %}" href="{{ item.href }}" title="{{ item.label }}"{% if item.active %} aria-current="page"{% endif %}>
+            {{ fl_icon(item.icon) }}<span class="fl-nav-label">{{ item.label }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <button type="button" class="fl-iconbtn fl-collapse" id="fl-collapse" aria-label="{{ fl_t('toggle_sidebar') }}" title="{{ fl_t('toggle_sidebar') }}">
+      {{ fl_icon('panel-left') }}
+    </button>
+  </aside>
+
+  <div class="fl-main">
+    <header class="fl-topbar">
+      <h1 class="fl-page-title" id="luteTitle">
+        {% if self.header() | trim %}{% block header %}{% endblock %}{% else %}{{ fl_page_title }}{% endif %}
+      </h1>
+      <button type="button" class="fl-iconbtn" id="fl-theme" aria-label="{{ fl_t('toggle_theme') }}" title="{{ fl_t('toggle_theme') }}">
+        {{ fl_icon('sun-moon') }}
+      </button>
+    </header>
+    <main class="fl-content{% if not fl_native %} fl-legacy{% endif %}" id="fl-content" tabindex="-1">
+{% endif %}
+
+<div class="{{ 'fl-page' if fl_native else 'container' }}">
+  {% if config.ENV == 'dev' %}
+  <p style="background-color: blue; color: white; margin: 2px; padding: 2px;">Dev environment.</p>
+  {% endif %}
+
+  {% with messages = get_flashed_messages() %}
+  {% for message in messages %}
+  <div class="flash-notice">{{ message | safe}}</div>
+  {% endfor %}
+  {% endwith %}
+
+  {% block body %}{% endblock %}
+</div>
+
+{% if not hide_top_menu %}
+    </main>
+  </div>
+</div>
+<script type="text/javascript">
+  (function () {
+    var shell = document.getElementById('fl-shell');
+    function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    if (load('fl-collapsed') === '1') { shell.setAttribute('data-collapsed', 'true'); }
+    document.getElementById('fl-collapse').addEventListener('click', function () {
+      var on = shell.getAttribute('data-collapsed') !== 'true';
+      shell.setAttribute('data-collapsed', on ? 'true' : 'false');
+      store('fl-collapsed', on ? '1' : '0');
+    });
+    document.getElementById('fl-theme').addEventListener('click', function () {
+      var now = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', now);
+      store('fl-theme', now);
+      document.dispatchEvent(new CustomEvent('fl-theme-changed'));
+    });
+  })();
+</script>
+{% endif %}
+</body>
+
+
+<script>
+  $(document).ready(function() {
+    if (LUTE_USER_SETTINGS["use_ankiconnect"] == false) {
+      $("#anki_export_index").css('display', 'none');
+    }
+  });
+</script>
+
+</html>
