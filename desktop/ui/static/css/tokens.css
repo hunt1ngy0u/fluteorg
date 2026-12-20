@@ -1,0 +1,48 @@
+/* Single source of colors, type and spacing (docs/DESIGN.md section 3). */
+:root {
+  --brand-600: #4656ac;
+  --brand-700: #363c98;
+  --brand-accent: #36a6ca;
+  --brand-gradient: linear-gradient(135deg, #363c98, #36a6ca);
+
+  --bg: #f7f8fc;
+  --surface: #ffffff;
+  --surface-2: #eef1fa;
+  --text: #1a1d33;
+  --text-muted: #5b6180;
+  --border: #dde1f0;
+
+  --status-new-bg: #e2e8f0;      --status-new-fg: #334155;
+  --status-learning-bg: #fde68a; --status-learning-fg: #78350f;
+  --status-review-bg: #a7f3d0;   --status-review-fg: #064e3b;
+  --status-known-bg: #bfdbfe;    --status-known-fg: #1e3a8a;
+  --status-mastered-bg: #ddd6fe; --status-mastered-fg: #3b0764;
+
+  --success: #047857; --warning: #b45309; --danger: #b91c1c; --info: #1d4ed8;
+
+  --font-ui: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-reader: "Literata", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-base: 1rem; --text-lg: 1.125rem;
+  --text-xl: 1.5rem; --text-2xl: 2rem; --text-reader: 1.125rem;
+
+  --radius-card: 16px; --radius-control: 10px; --radius-popup: 14px;
+  --dur-fast: 150ms; --dur-panel: 220ms; --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root[data-theme="dark"] {
+  --brand-600: #7c8bea; --brand-700: #9ca8f2; --brand-accent: #5fc8e4;
+  --bg: #12142a; --surface: #1c1f3a; --surface-2: #262a4a;
+  --text: #e9ecfa; --text-muted: #a3a9c9; --border: #343961;
+  --status-new-bg: #2b3350;      --status-new-fg: #cbd5e1;
+  --status-learning-bg: #4a3b12; --status-learning-fg: #fcd34d;
+  --status-review-bg: #12392e;   --status-review-fg: #6ee7b7;
+  --status-known-bg: #1b2d52;    --status-known-fg: #93c5fd;
+  --status-mastered-bg: #2e2452; --status-mastered-fg: #c4b5fd;
+  --success: #34d399; --warning: #fbbf24; --danger: #f87171; --info: #93c5fd;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=fluteorg
+Comment=Learn languages by reading
+Exec=/opt/fluteorg/fluteorg
+Icon=fluteorg
+Categories=Education;Languages;
+Terminal=false

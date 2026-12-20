@@ -1,0 +1,65 @@
+# Builds, tests and packages fluteorg for Windows (installer .exe).
+# macOS and Linux are paused for now: see packaging/linux/build_deb.sh and the
+# notes in docs/CHANGELOG.md to bring them back.
+# Run it from the Actions tab ("Run workflow"), or push a tag like v0.1.0.
+name: desktop-build
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths: ["desktop/**", "packaging/**", "tests/**/desktop/**", ".github/workflows/desktop-build.yml"]
+
+env:
+  LANGDEFS_SHA: dc30a44bb7c1ab864d1e5335d699f88bf4263dc5
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Lute's language definitions are a git submodule over ssh; fetch them over https instead.
+      - name: Fetch language definitions
+        shell: bash
+        run: |
+          if [ ! -d lute/db/language_defs/_templates ]; then
+            rm -rf lute/db/language_defs
+            git clone https://github.com/LuteOrg/lute-language-defs lute/db/language_defs
+            git -C lute/db/language_defs checkout "$LANGDEFS_SHA"
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e . pywebview pyinstaller pytest requests pyyaml
+          # upstream conftest needs a test config
+          printf 'ENV: dev\nDBNAME: test_lute.db\nDATAPATH: %s\n' "$RUNNER_TEMP/lute_test_data" > lute/config/config.yml
+
+      - name: Test
+        run: python -m pytest tests/unit/desktop tests/integration/desktop -q
+
+      - name: Build bundle
+        run: python -m PyInstaller --noconfirm packaging/fluteorg.spec
+
+      # Proves the packaged app starts on a clean profile: database created, server answers 200.
+      - name: Selftest packaged app
+        run: dist\fluteorg\fluteorg.exe --selftest
+
+      - name: Build installer (.exe)
+        run: |
+          choco install innosetup -y --no-progress
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" packaging\fluteorg.iss
+          Move-Item packaging\Output\*.exe dist\
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fluteorg-windows-installer
+          path: dist/*.exe
+          if-no-files-found: error
