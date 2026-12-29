@@ -12,7 +12,7 @@ Memakai SemVer. Sebelum 1.0, setiap tema besar menaikkan angka minor (`0.x.0`) d
 | Versi | Tema | Status |
 |---|---|---|
 | 0.1.0 | Fondasi desktop shell | Kode ada, belum diverifikasi untuk rilis |
-| 0.2.0 | Identitas Fluteorg dan UI baru | Berikutnya |
+| 0.2.0 | Identitas Fluteorg dan UI baru | Sedang dikerjakan |
 | 0.3.0 | Offline penuh | Direncanakan |
 | 0.4.0 | Mesin kamus lokal | Direncanakan |
 | 0.5.0 | Reader dan panel kata | Direncanakan |
@@ -35,16 +35,20 @@ Sisa sebelum diberi tag:
 - [ ] Jalankan workflow `desktop-build` dan pastikan installer `.exe` terbentuk.
 - [ ] Uji installer di Windows bersih tanpa Python.
 - [ ] Perbaiki `ci.yml`: hanya berjalan untuk `develop`/`master`, padahal branch utama `main`.
+- [ ] Keluarkan `packaging/Output/*.exe` dan `test_data/` dari Git, lalu masukkan ke `.gitignore`.
 
 ## 0.2.0: Identitas Fluteorg dan UI baru
 
-- [ ] Ganti ikon aplikasi, installer, favicon, dan sidebar dengan ikon seruling hijau (`packaging/icons/`, `desktop/ui/static/icon-512.png`).
+- [x] Ganti ikon aplikasi, installer, jendela, dan favicon dengan ikon seruling hijau.
 - [ ] Pasang Tailwind CSS v4 (CLI mandiri) dan daisyUI v5, versi dikunci; tambah perintah `invoke desktop-css` dan langkahnya di CI (ADR 0004).
 - [ ] Pindahkan sidebar, topbar, dan Beranda ke komponen daisyUI dengan ikon Lucide.
-- [ ] Tulis ulang `tokens.css` mengikuti PRD bagian 8 (gaya ChatGPT: netral, garis tipis, tanpa bayangan).
-- [ ] Sidebar 260px, kolom konten 768px, font sistem untuk UI.
-- [ ] Beranda disesuaikan dengan gaya baru.
-- [ ] Perbarui `docs/DESIGN.md` agar tidak bertentangan dengan PRD.
+- [x] Tulis ulang `tokens.css` mengikuti PRD bagian 8 (gaya ChatGPT: netral, garis tipis, tanpa bayangan).
+- [x] Sidebar 260px tanpa logo, font sistem untuk UI.
+- [ ] Kolom konten 768px (saat ini 960px).
+- [x] Beranda disesuaikan dengan gaya baru.
+- [ ] Perbaiki `tests/unit/desktop/test_tokens.py`: 18 tes gagal karena belum mengikuti token baru.
+- [ ] Pindahkan warna yang ditulis langsung di `lute-redesign.css` ke `tokens.css`.
+- [ ] Pindahkan `DESIGN.md` baru dari root ke `docs/DESIGN.md`, menggantikan versi lama.
 - [ ] Setujui ADR 0002 (nama folder data `Fluteorg`).
 - [ ] Hapus sisa paket non-Windows: `packaging/linux/`, `fluteorg.icns`, dan bagian macOS di spec PyInstaller.
 

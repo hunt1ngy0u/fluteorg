@@ -102,7 +102,7 @@ These come from PRD section 6.1 and must always hold:
 
 - Design tokens live in one file (`desktop/ui/static/css/tokens.css`). No hard-coded colors or font sizes in components.
 - Follow PRD section 8: a ChatGPT-inspired neutral interface with 1px hairline borders, no shadows, 10px radius, system font for UI and bundled Literata for reading text. PRD section 8 wins over `docs/DESIGN.md`.
-- Color is reserved for the brand (green, from the app icon), word status, and errors or warnings.
+- The interface is achromatic. Color is reserved for the app icon, word status, and errors or warnings. The sidebar has no logo.
 - App icon: white flute on a green gradient squircle (`packaging/icons/`).
 - Support light and dark themes.
 - Use daisyUI components and Tailwind utilities before writing custom CSS. Use a custom daisyUI theme mapped to `tokens.css`, never a built-in theme.
@@ -148,6 +148,7 @@ A task is done only when all of these are true:
 - [ ] First-run path verified if startup, packaging, or data code changed
 - [ ] No outbound network calls or telemetry; main flow works with the network off
 - [ ] Changelog updated for user-visible changes
+- [ ] No build outputs (installers) or test data committed
 
 ## 13. When in doubt
 

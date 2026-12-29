@@ -1,6 +1,6 @@
 # PRD: Fluteorg
 
-Versi dokumen: 0.5
+Versi dokumen: 0.6
 Status: Draft, menunggu persetujuan pemilik
 Lisensi dasar: MIT (turunan dari LuteOrg/lute-v3)
 Dibaca bersama: `CLAUDE.md` (cara membangun) dan `docs/ROADMAP.md` (urutan dan versi)
@@ -148,7 +148,7 @@ Sumber kandidat: data Wiktionary hasil ekstraksi (kaikki.org / Wiktextract), ber
 | Keandalan | Transaksi SQLite; data tidak hilang jika ditutup paksa |
 | Aksesibilitas | Aksi utama bisa lewat keyboard; kontras WCAG AA |
 | Lokalisasi | Indonesia dan Inggris |
-| Log | Lokal, dirotasi, bisa dibuka dari menu Bantuan |
+| Log | Lokal, dirotasi, bisa dibuka dari bagian Bantuan di Pengaturan |
 
 ## 8. Desain
 
@@ -172,7 +172,8 @@ CSS dikompilasi saat build, bukan saat aplikasi berjalan. Tema daisyUI disesuaik
 - Font sistem untuk UI; Literata (tertanam) untuk teks bacaan.
 - Radius 10px; jarak 6/10/16/24px; teks UI maksimal 24px.
 - Sidebar 260px, kolom bacaan 720 sampai 768px.
-- Warna hanya untuk: ikon dan merek (hijau), status kata, dan pesan error/peringatan. Ini penyimpangan sengaja dari referensi karena status kata adalah informasi.
+- Antarmuka akromatik mengikuti `docs/DESIGN.md`: aksi utama memakai warna teks, dan sidebar tanpa logo.
+- Warna hanya untuk: ikon aplikasi (hijau), status kata, dan pesan error/peringatan. Status kata berwarna adalah penyimpangan sengaja dari referensi karena status adalah informasi.
 
 | Token | Terang | Gelap |
 |---|---|---|
@@ -182,7 +183,6 @@ CSS dikompilasi saat build, bukan saat aplikasi berjalan. Tema daisyUI disesuaik
 | Teks sekunder | `#5d5d5d` | `#b4b4b4` |
 | Garis | `#0000001a` | `#ffffff1a` |
 | Hover | `#0000000d` | `#ffffff0d` |
-| Merek | `#155f4b` | `#259662` |
 
 `#8f8f8f` pada referensi tidak dipakai untuk teks yang harus dibaca karena kontrasnya di atas putih hanya sekitar 3,2:1. Nilai mode gelap adalah usulan kita (referensi hanya mode terang). Gradasi ikon: `#259662` → `#155f4b` → `#072e36`.
 
