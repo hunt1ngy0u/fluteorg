@@ -1,0 +1,531 @@
+/* Unified Lute & Reader styling — ChatGPT graphite-on-paper system.
+   Carefully scoped so Lute's icon-background buttons, DataTables alignment,
+   and Reader split-pane / resize.js geometry remain 100% functional. */
+
+/* ---- Bare / Reader / Iframe Body ---- */
+html[data-theme="dark"] body.fl-bare,
+body.fl-bare {
+  margin: 0;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Unified Legacy Lute Pages (.fl-legacy) ---- */
+.fl-legacy {
+  background: transparent;
+  color: var(--text);
+  padding: 0;
+  margin-bottom: 32px;
+  overflow-x: visible;
+}
+.fl-legacy .container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fl-legacy h1, .fl-legacy h2, .fl-legacy h3, .fl-legacy h4,
+body.fl-bare h1, body.fl-bare h2, body.fl-bare h3, body.fl-bare h4 {
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.fl-legacy p, .fl-legacy label, .fl-legacy td, .fl-legacy th, .fl-legacy span,
+body.fl-bare label, body.fl-bare td, body.fl-bare th {
+  color: var(--text);
+}
+
+.fl-legacy a:link, .fl-legacy a:visited,
+body.fl-bare a:link, body.fl-bare a:visited {
+  color: var(--text);
+}
+.fl-legacy a:hover,
+body.fl-bare a:hover {
+  text-decoration: underline;
+}
+
+/* Action links at bottom of Languages / Lists */
+.fl-legacy > p > a,
+.fl-legacy .container > p > a {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  margin-right: 8px;
+  margin-top: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+}
+.fl-legacy > p > a:hover,
+.fl-legacy .container > p > a:hover {
+  background: var(--surface-2);
+  text-decoration: none;
+}
+
+/* ---- Inputs, Selects, Textareas, Checkboxes ---- */
+.fl-legacy input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="range"]),
+.fl-legacy select,
+.fl-legacy textarea,
+body.fl-bare input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="range"]),
+body.fl-bare select,
+body.fl-bare textarea {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-control) !important;
+  padding: 6px 10px;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: 1.43;
+  box-sizing: border-box;
+}
+
+.fl-legacy input:focus,
+.fl-legacy select:focus,
+.fl-legacy textarea:focus,
+body.fl-bare input:focus,
+body.fl-bare select:focus,
+body.fl-bare textarea:focus {
+  outline: 2px solid var(--color-graphite-ink);
+  outline-offset: 1px;
+}
+
+.fl-legacy input[type="checkbox"],
+.fl-legacy input[type="radio"],
+body.fl-bare input[type="checkbox"],
+body.fl-bare input[type="radio"] {
+  accent-color: var(--color-graphite-ink);
+  cursor: pointer;
+}
+
+/* ---- Text / Form Buttons (preserve icon-background buttons!) ---- */
+.fl-legacy button:not(.read-bkm-btn):not(.reading-menu-close-btn):not(.read-pane-right-close-btn):not(.font-minus):not(.font-plus):not(.lh-minus):not(.lh-plus):not(#load-dicts-btn):not(.arrow_only_dropdown),
+.fl-legacy input[type="submit"],
+.fl-legacy input[type="button"],
+.fl-legacy .dt-button,
+.fl-legacy .term-action-button,
+body.fl-bare input[type="submit"],
+body.fl-bare input[type="button"],
+body.fl-bare button[type="submit"] {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: 6px 12px;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.43;
+  width: auto !important;
+  min-width: max-content;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none;
+  background-image: none;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.fl-legacy button:not(.read-bkm-btn):not(.reading-menu-close-btn):not(.read-pane-right-close-btn):not(.font-minus):not(.font-plus):not(.lh-minus):not(.lh-plus):not(#load-dicts-btn):not(.arrow_only_dropdown):hover,
+.fl-legacy input[type="submit"]:hover,
+.fl-legacy input[type="button"]:hover,
+.fl-legacy .dt-button:hover,
+.fl-legacy .term-action-button:hover,
+body.fl-bare input[type="submit"]:hover,
+body.fl-bare input[type="button"]:hover {
+  background-color: var(--surface-2) !important;
+  color: var(--text) !important;
+}
+
+.fl-legacy input[type="submit"]#submit,
+.fl-legacy button[type="submit"],
+body.fl-bare input[type="submit"]#submit,
+body.fl-bare button[type="submit"] {
+  background-color: var(--color-graphite-ink) !important;
+  color: var(--color-pure-white) !important;
+  border-color: var(--color-graphite-ink) !important;
+}
+.fl-legacy input[type="submit"]#submit:hover,
+.fl-legacy button[type="submit"]:hover,
+body.fl-bare input[type="submit"]#submit:hover,
+body.fl-bare button[type="submit"]:hover {
+  opacity: 0.88;
+}
+
+/* ---- Dropdown Menus (Books & Terms Actions) ---- */
+.book-action-dropdown-content,
+.term-action-content,
+.fl-legacy .dropdown-menu,
+.fl-legacy .dt-button-collection {
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-control) !important;
+  box-shadow: none !important;
+  padding: 4px !important;
+}
+
+.book-action-dropdown-content a,
+.term-action-content a,
+.book-action-dropdown-content button,
+.term-action-content button {
+  color: var(--text) !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 6px !important;
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 6px 10px !important;
+  box-sizing: border-box;
+}
+
+.book-action-dropdown-content a:hover,
+.term-action-content a:hover,
+.book-action-dropdown-content button:hover,
+.term-action-content button:hover {
+  background-color: var(--surface-2) !important;
+  color: var(--text) !important;
+  text-decoration: none !important;
+}
+
+.term-action-dropdown:hover .term-action-button {
+  background-color: var(--surface-2) !important;
+  color: var(--text) !important;
+}
+
+/* ---- Settings & Shortcuts Tables ---- */
+.fl-legacy table.settingstable,
+.fl-legacy table#shortcutstable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: var(--section-gap);
+}
+
+.fl-legacy table.settingstable td,
+.fl-legacy table#shortcutstable td,
+.fl-legacy table#shortcutstable th {
+  border-bottom: 1px solid var(--border);
+  padding: var(--spacing-12) var(--spacing-8);
+  vertical-align: middle;
+  font-size: var(--text-sm);
+}
+
+.fl-legacy table.settingstable td:first-child {
+  width: 38%;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.fl-legacy table.settingstable input[type="text"],
+.fl-legacy table.settingstable input[type="number"],
+.fl-legacy table.settingstable select,
+.fl-legacy table.settingstable textarea {
+  width: 100%;
+  max-width: 480px;
+}
+
+/* ---- DataTables & General Tables (preserve dt-right alignment) ---- */
+.fl-legacy table.dataTable,
+.fl-legacy table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text);
+  font-size: var(--text-sm);
+  background: transparent;
+}
+
+.fl-legacy table.dataTable thead th,
+.fl-legacy table th {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: var(--text-xs);
+  border-bottom: 1px solid var(--border);
+  padding: var(--spacing-10) var(--spacing-8);
+  background: transparent;
+}
+
+.fl-legacy table.dataTable tbody td,
+.fl-legacy table td {
+  border-bottom: 1px solid var(--border);
+  padding: var(--spacing-10) var(--spacing-8);
+  background: transparent;
+}
+
+.fl-legacy table.dataTable tbody tr:hover td {
+  background: var(--surface-2);
+}
+
+.fl-legacy .dataTables_wrapper .dataTables_info,
+.fl-legacy .dataTables_wrapper .dataTables_filter,
+.fl-legacy .dataTables_wrapper .dataTables_length,
+.fl-legacy .dataTables_wrapper .dataTables_paginate {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  margin: var(--spacing-12) 0;
+}
+
+.fl-legacy .dataTables_wrapper .dataTables_filter input {
+  margin-left: var(--spacing-8);
+}
+
+.fl-legacy .dataTables_wrapper .dataTables_paginate .paginate_button {
+  color: var(--text) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--radius-control);
+  background: transparent !important;
+  padding: 4px 10px;
+}
+
+.fl-legacy .dataTables_wrapper .dataTables_paginate .paginate_button:hover:not(.disabled) {
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+  border-color: transparent !important;
+}
+
+.fl-legacy .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  font-weight: 500;
+}
+
+.fl-legacy .dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
+.fl-legacy .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover,
+.fl-legacy .dataTables_wrapper .dataTables_paginate .paginate_button.disabled a {
+  color: var(--text-muted) !important;
+  opacity: 0.5 !important;
+  cursor: default;
+}
+
+.fl-legacy table.dataTable thead th.dt-right,
+.fl-legacy table.dataTable thead th.dt-type-numeric {
+  text-align: right;
+}
+
+/* ---- Dark Mode Invert for Lute's Dark-Ink SVG Icons ---- */
+:root[data-theme="dark"] .fl-legacy img[src*=".svg"],
+:root[data-theme="dark"] #datatables_config_widget,
+:root[data-theme="dark"] .read-bkm-btn,
+:root[data-theme="dark"] .font-minus,
+:root[data-theme="dark"] .font-plus,
+:root[data-theme="dark"] .lh-minus,
+:root[data-theme="dark"] .lh-plus,
+:root[data-theme="dark"] .reading-menu-close-btn,
+:root[data-theme="dark"] .read-pane-right-close-btn,
+:root[data-theme="dark"] #load-dicts-btn {
+  filter: invert(0.9);
+}
+
+/* ---- Flash Notices & Help Section in Settings ---- */
+.fl-legacy .flash-notice,
+.flash-notice {
+  background: var(--surface-sidebar);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: var(--spacing-10) var(--spacing-16);
+  margin-bottom: var(--spacing-16);
+  font-size: var(--text-sm);
+}
+
+.fl-help-section {
+  margin-top: var(--section-gap);
+  padding-top: var(--section-gap);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  flex-wrap: wrap;
+}
+.fl-help-section h3 {
+  margin: 0 0 4px;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text);
+}
+.fl-help-section p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* ---- Tagify & jQuery UI Overrides ---- */
+.tagify {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-control) !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  font-family: var(--font-ui) !important;
+  font-size: var(--text-sm) !important;
+}
+.tagify__tag > div {
+  background: var(--surface-sidebar) !important;
+  color: var(--text) !important;
+  border-radius: 6px !important;
+}
+
+.ui-widget-content,
+.ui-dialog {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: none !important;
+  font-family: var(--font-ui) !important;
+}
+.ui-dialog .ui-dialog-titlebar {
+  background: var(--surface-sidebar) !important;
+  color: var(--text) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: var(--radius-card) var(--radius-card) 0 0 !important;
+}
+
+/* ==========================================================================
+   READER REDESIGN (/read/<book_id>) — preserve Lute split-pane geometry
+   ========================================================================== */
+#read_pane_container {
+  background: var(--bg);
+  color: var(--text);
+}
+
+#read_pane_left {
+  background: var(--bg);
+  color: var(--text);
+}
+
+#read_pane_right {
+  background: var(--surface-sidebar);
+  color: var(--text);
+  border-left: 1px solid var(--border);
+}
+
+#reading-header {
+  background: var(--bg) !important;
+  border-bottom: 1px solid var(--border);
+}
+
+.reading_header_left .hamburger {
+  background-color: var(--text) !important;
+}
+.hamburger-btn {
+  border-color: var(--border) !important;
+}
+
+.lutelogo_small {
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+#headertexttitle {
+  color: var(--text);
+  font-family: var(--font-ui);
+}
+
+#page_indicator {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#read-slider {
+  accent-color: var(--text);
+}
+
+#reading_menu {
+  background: var(--surface-sidebar) !important;
+  color: var(--text) !important;
+  border-right: 1px solid var(--border);
+  box-shadow: none !important;
+}
+
+.reading_menu_logo_container {
+  background: var(--surface-sidebar) !important;
+  border-bottom: 1px solid var(--border);
+}
+
+#reading_menu a,
+#reading_menu li {
+  color: var(--text) !important;
+}
+#reading_menu .reading-menu-item:hover {
+  background: var(--surface-2) !important;
+}
+
+#thetexttitle,
+#thetext {
+  font-family: var(--font-reader);
+  color: var(--text);
+}
+
+/* Calm, readable word status highlights in dark mode */
+:root[data-theme="dark"] span.status0 { background-color: rgba(255, 255, 255, 0.08); color: var(--text); }
+:root[data-theme="dark"] span.status1 { background-color: rgba(239, 68, 68, 0.24); color: var(--text); }
+:root[data-theme="dark"] span.status2 { background-color: rgba(245, 158, 11, 0.24); color: var(--text); }
+:root[data-theme="dark"] span.status3 { background-color: rgba(234, 179, 8, 0.20); color: var(--text); }
+:root[data-theme="dark"] span.status4 { background-color: rgba(34, 197, 94, 0.22); color: var(--text); }
+:root[data-theme="dark"] span.status5 { background-color: rgba(59, 130, 246, 0.22); color: var(--text); }
+
+/* Dictionary Tabs (#dicttabs, #dict-menu-container, .dict-btn) */
+#dicttabs {
+  background-color: var(--surface-sidebar) !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 6px 8px 0 !important;
+}
+
+#dict-menu-container {
+  border: 1px solid var(--border) !important;
+  border-bottom: none !important;
+  border-radius: var(--radius-control) var(--radius-control) 0 0 !important;
+  background: var(--surface-sidebar) !important;
+}
+
+.dict-btn {
+  background-color: transparent !important;
+  color: var(--text-muted) !important;
+  border: none !important;
+  border-radius: 6px 6px 0 0 !important;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  filter: none !important;
+  padding: 6px 10px !important;
+  gap: 6px !important;
+}
+.dict-btn * {
+  color: var(--text-muted) !important;
+}
+
+.dict-btn:hover {
+  background-color: var(--surface-2) !important;
+  color: var(--text) !important;
+}
+.dict-btn:hover * {
+  color: var(--text) !important;
+}
+
+.dict-btn.active,
+.dict-btn[aria-selected="true"] {
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+  font-weight: 600;
+}
+.dict-btn.active *,
+.dict-btn[aria-selected="true"] * {
+  color: var(--text) !important;
+}
+
+#audio-player-container {
+  background: var(--surface-sidebar) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-card) !important;
+}

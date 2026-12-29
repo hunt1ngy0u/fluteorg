@@ -110,7 +110,7 @@
         type: 'bar',
         data: {
           labels: data.labels.map(function (d) { return new Date(d + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' }); }),
-          datasets: [{ data: data.values, backgroundColor: css('--brand-accent'), borderRadius: 6 }]
+          datasets: [{ data: data.values, backgroundColor: css('--color-graphite-ink'), borderRadius: 6 }]
         },
         options: {
           animation: reduce ? false : { duration: 200 },

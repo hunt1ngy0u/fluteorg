@@ -56,6 +56,7 @@
   </script>
   <link rel="stylesheet" type="text/css" href="{{ url_for('fluteorg_ui.static', filename='css/tokens.css') }}" />
   <link rel="stylesheet" type="text/css" href="{{ url_for('fluteorg_ui.static', filename='css/shell.css') }}" />
+  <link rel="stylesheet" type="text/css" href="{{ url_for('fluteorg_ui.static', filename='css/lute-redesign.css') }}" />
 
 </head>
 <body class="{{ 'fl-bare' if hide_top_menu else 'fl-body' }}">
@@ -65,10 +66,6 @@
 <a class="fl-skip" href="#fl-content">{{ fl_t('skip') }}</a>
 <div class="fl-shell" id="fl-shell">
   <aside class="fl-sidebar">
-    <a class="fl-brand" href="/">
-      <img src="{{ url_for('fluteorg_ui.static', filename='icon-512.png') }}" alt="" width="36" height="36">
-      <span class="fl-brand-text">fluteorg</span>
-    </a>
     <nav aria-label="Main">
       <ul class="fl-nav">
         {% for item in fl_nav %}
@@ -112,6 +109,15 @@
 </div>
 
 {% if not hide_top_menu %}
+      {% if request.path.startswith('/settings') %}
+      <section class="fl-help-section" aria-labelledby="fl-help-title">
+        <div>
+          <h3 id="fl-help-title">{{ fl_t('menu_help') }}</h3>
+          <p>{{ fl_t('help_desc') }}</p>
+        </div>
+        <button type="button" class="fl-btn fl-btn-secondary" id="fl-open-logs">{{ fl_t('menu_open_logs') }}</button>
+      </section>
+      {% endif %}
     </main>
   </div>
 </div>
@@ -132,7 +138,24 @@
       store('fl-theme', now);
       document.dispatchEvent(new CustomEvent('fl-theme-changed'));
     });
+    var logsBtn = document.getElementById('fl-open-logs');
+    if (logsBtn) {
+      logsBtn.addEventListener('click', function () {
+        fetch('/fluteorg/open-logs', { method: 'POST' });
+      });
+    }
   })();
+</script>
+{% else %}
+<script type="text/javascript">
+  document.addEventListener('DOMContentLoaded', function () {
+    var logos = document.querySelectorAll('.lutelogo_small');
+    logos.forEach(function (el) {
+      el.src = "{{ url_for('fluteorg_ui.static', filename='icon-512.png') }}";
+      el.width = 28;
+      el.height = 28;
+    });
+  });
 </script>
 {% endif %}
 </body>

@@ -17,6 +17,7 @@ for dirpath, dirnames, filenames in os.walk(os.path.join(ROOT, "lute")):
 datas += [(os.path.join(ROOT, "desktop", "ui", "static"), "desktop/ui/static")]
 datas += [(os.path.join(ROOT, "desktop", "ui", "templates"), "desktop/ui/templates")]
 datas += [(os.path.join(ROOT, "packaging", "icons", "fluteorg.png"), "icons")]
+datas += [(os.path.join(ROOT, "packaging", "icons", "fluteorg.ico"), "icons")]
 
 hidden = collect_submodules("lute") + collect_submodules("webview")
 hidden += ["waitress", "yaml", "jaconv"]

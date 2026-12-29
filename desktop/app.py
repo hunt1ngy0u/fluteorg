@@ -14,7 +14,6 @@ from pathlib import Path
 
 import webview
 import yaml
-from webview.menu import Menu, MenuAction
 
 from lute.app_factory import create_app, data_initialization
 from lute.db import db
@@ -113,18 +112,20 @@ def _run_window(rt):
 
     # The focus callback was bound before the window existed.
     rt.guard.focus_window = focus
-    menu = [
-        Menu(
-            i18n.t("menu_help", rt.lang),
-            [
-                MenuAction(
-                    i18n.t("menu_open_logs", rt.lang),
-                    lambda: open_folder(paths.logs_dir(rt.base)),
-                )
-            ],
-        )
-    ]
-    webview.start(menu=menu)
+    icon_file = None
+    if sys.platform.startswith("win"):
+        for candidate in (
+            Path(__file__).resolve().parent.parent / "packaging" / "icons" / "fluteorg.ico",
+            Path(__file__).resolve().parent.parent / "icons" / "fluteorg.ico",
+        ):
+            if candidate.exists():
+                icon_file = str(candidate)
+                break
+    else:
+        png = Path(__file__).parent / "ui" / "static" / "icon-512.png"
+        if png.exists():
+            icon_file = str(png)
+    webview.start(icon=icon_file)
 
 
 def selftest(base):
