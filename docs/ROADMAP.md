@@ -34,7 +34,7 @@ Sudah ada di repo:
 Sisa sebelum diberi tag:
 - [ ] Jalankan workflow `desktop-build` dan pastikan installer `.exe` terbentuk.
 - [ ] Uji installer di Windows bersih tanpa Python.
-- [ ] Perbaiki `ci.yml`: hanya berjalan untuk `develop`/`master`, padahal branch utama `main`.
+- [x] Perbaiki `ci.yml`: hanya berjalan untuk `develop`/`master`, padahal branch utama `main`.
 - [ ] Keluarkan `packaging/Output/*.exe` dan `test_data/` dari Git, lalu masukkan ke `.gitignore`.
 
 ## 0.2.0: Identitas Fluteorg dan UI baru
@@ -46,7 +46,7 @@ Sisa sebelum diberi tag:
 - [x] Sidebar 260px tanpa logo, font sistem untuk UI.
 - [ ] Kolom konten 768px (saat ini 960px).
 - [x] Beranda disesuaikan dengan gaya baru.
-- [ ] Perbaiki `tests/unit/desktop/test_tokens.py`: 18 tes gagal karena belum mengikuti token baru.
+- [x] Perbaiki `tests/unit/desktop/test_tokens.py`: tes mengikuti token baru (`var()`).
 - [ ] Pindahkan warna yang ditulis langsung di `lute-redesign.css` ke `tokens.css`.
 - [ ] Pindahkan `DESIGN.md` baru dari root ke `docs/DESIGN.md`, menggantikan versi lama.
 - [ ] Setujui ADR 0002 (nama folder data `Fluteorg`).

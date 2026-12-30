@@ -19,6 +19,7 @@ from lute.db.demo import Service as DemoService
 from lute.utils.formutils import valid_current_language_id
 
 from desktop import i18n, paths
+from desktop.opener import open_folder
 from desktop.ui import dashboard
 
 UI_DIR = Path(__file__).parent
@@ -115,7 +116,5 @@ def install(flask_app, settings, lang):
 
     @flask_app.route("/fluteorg/open-logs", methods=["POST"])
     def _open_logs():
-        from desktop.app import open_folder  # pylint: disable=import-outside-toplevel
-
         open_folder(paths.logs_dir(paths.data_dir()))
         return jsonify({"ok": True})

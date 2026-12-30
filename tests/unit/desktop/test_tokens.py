@@ -1,4 +1,4 @@
-"Design tokens must meet WCAG AA contrast (docs/DESIGN.md section 3.2)."
+"Design tokens must meet WCAG AA contrast (PRD section 8)."
 
 import re
 from pathlib import Path
@@ -11,7 +11,29 @@ TOKENS = Path("desktop/ui/static/css/tokens.css").read_text(encoding="utf-8")
 def _block(selector):
     start = TOKENS.index(selector + " {")
     body = TOKENS[start : TOKENS.index("\n}", start)]
-    return dict(re.findall(r"(--[\w-]+):\s*(#[0-9a-fA-F]{6})", body))
+    return dict(re.findall(r"(--[\w-]+):\s*([^;]+);", body))
+
+
+def _resolve(tokens, name):
+    "Follow var(--x) references until a literal color."
+    value = tokens[name].strip()
+    ref = re.fullmatch(r"var\((--[\w-]+)\)", value)
+    return _resolve(tokens, ref.group(1)) if ref else value
+
+
+def _on(color, background):
+    "Flatten a #rrggbbaa color over an opaque background."
+    if len(color) != 9:
+        return color
+    alpha = int(color[7:], 16) / 255
+    mixed = (
+        round(
+            int(color[i : i + 2], 16) * alpha
+            + int(background[i : i + 2], 16) * (1 - alpha)
+        )
+        for i in (1, 3, 5)
+    )
+    return "#" + "".join(f"{c:02x}" for c in mixed)
 
 
 LIGHT = _block(":root")
@@ -36,27 +58,25 @@ def contrast(fg, bg):
 def test_status_pairs_meet_aa(theme, status):
     "Status text on its background is at least 4.5:1."
     tokens = THEMES[theme]
-    assert (
-        contrast(tokens[f"--status-{status}-fg"], tokens[f"--status-{status}-bg"])
-        >= 4.5
-    )
+    fg = _resolve(tokens, f"--status-{status}-fg")
+    bg = _resolve(tokens, f"--status-{status}-bg")
+    assert contrast(fg, bg) >= 4.5
 
 
 @pytest.mark.parametrize("theme", THEMES)
-@pytest.mark.parametrize("surface", ["--bg", "--surface", "--surface-2"])
+@pytest.mark.parametrize(
+    "surface", ["--bg", "--surface", "--surface-sidebar", "--surface-2"]
+)
 def test_text_and_links_on_surfaces(theme, surface):
-    "Body text, muted text and brand links are readable on every surface."
+    "Body text, muted text and links are readable on every surface."
     tokens = THEMES[theme]
-    assert contrast(tokens["--text"], tokens[surface]) >= 4.5
-    assert contrast(tokens["--text-muted"], tokens[surface]) >= 4.5
-    assert contrast(tokens["--brand-600"], tokens[surface]) >= 4.5
+    background = _on(_resolve(tokens, surface), _resolve(tokens, "--bg"))
+    for name in ("--text", "--text-muted", "--brand-600"):
+        assert contrast(_resolve(tokens, name), background) >= 4.5
 
 
 @pytest.mark.parametrize("theme", THEMES)
-def test_hero_and_buttons(theme):
-    "White text on both ends of the hero gradient, and primary button text."
+def test_primary_button_text(theme):
+    "Primary buttons put the canvas color on the ink color."
     tokens = THEMES[theme]
-    for end in ("--hero-from", "--hero-to"):
-        assert contrast(tokens["--on-hero"], tokens[end]) >= 4.5
-    button_text = "#ffffff" if theme == "light" else "#12142a"
-    assert contrast(button_text, tokens["--brand-600"]) >= 4.5
+    assert contrast(_resolve(tokens, "--bg"), _resolve(tokens, "--brand-600")) >= 4.5

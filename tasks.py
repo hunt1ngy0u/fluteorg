@@ -320,7 +320,6 @@ def full(c):  # pylint: disable=unused-argument
     print("Done.")
 
 
-
 @task
 def desktop_start(c):
     "Start the fluteorg desktop app from source (developers only)."

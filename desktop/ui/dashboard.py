@@ -95,12 +95,14 @@ def words_read_per_day(session, days=14, today=None):
     today = today or date.today()
     start = today - timedelta(days=days - 1)
     rows = session.execute(
-        text("""
+        text(
+            """
             SELECT strftime('%Y-%m-%d', WrReadDate) AS d, SUM(WrWordCount)
             FROM wordsread
             WHERE WrReadDate >= :start
             GROUP BY d
-            """),
+            """
+        ),
         {"start": start.isoformat()},
     ).all()
     found = {d: int(total) for d, total in rows}

@@ -6,8 +6,6 @@ End users never run this by hand; the installer's launcher does.
 """
 
 import logging
-import os
-import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -81,17 +79,6 @@ def bootstrap(base, guard, on_focus=None):
     return Runtime(Path(base), conf, lang, flask_app, server, guard)
 
 
-def open_folder(folder):
-    "Open a folder in the OS file manager."
-    folder = str(folder)
-    if sys.platform.startswith("win"):
-        os.startfile(folder)  # pylint: disable=no-member
-    elif sys.platform == "darwin":
-        subprocess.Popen(["open", folder])  # pylint: disable=consider-using-with
-    else:
-        subprocess.Popen(["xdg-open", folder])  # pylint: disable=consider-using-with
-
-
 def _run_window(rt):
     "Open the pywebview window and block until it is closed."
     win = rt.settings["window"]
@@ -115,7 +102,10 @@ def _run_window(rt):
     icon_file = None
     if sys.platform.startswith("win"):
         for candidate in (
-            Path(__file__).resolve().parent.parent / "packaging" / "icons" / "fluteorg.ico",
+            Path(__file__).resolve().parent.parent
+            / "packaging"
+            / "icons"
+            / "fluteorg.ico",
             Path(__file__).resolve().parent.parent / "icons" / "fluteorg.ico",
         ):
             if candidate.exists():
