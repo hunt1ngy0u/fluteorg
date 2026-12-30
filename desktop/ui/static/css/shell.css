@@ -13,6 +13,13 @@ body.fl-body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Lute resets every margin and padding with `*`. Unlayered rules beat
+ * Tailwind's layers, so give daisyUI its own spacing back. */
+[class*="d-btn"], [class*="d-menu"], [class*="d-menu"] *, [class*="d-badge"] {
+  margin: revert-layer;
+  padding: revert-layer;
+}
+
 :focus-visible { outline: 2px solid var(--color-graphite-ink); outline-offset: 2px; }
 
 .fl-skip {
@@ -48,7 +55,7 @@ body.fl-body {
   gap: var(--spacing-12);
   padding: var(--spacing-12) var(--spacing-10);
   background: var(--surface-sidebar);
-  border-right: 1px solid var(--border);
+  border-right: 1px solid var(--line);
   overflow: hidden;
 }
 
@@ -67,30 +74,19 @@ body.fl-body {
 .fl-brand:hover { background: var(--surface-2); }
 .fl-brand img { border-radius: 8px; flex: none; object-fit: cover; }
 
-.fl-nav {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-6);
-}
+.fl-sidebar .fl-nav { width: 100%; padding: 0; gap: var(--spacing-6); }
 
 .fl-nav-item {
-  display: flex;
-  align-items: center;
   gap: var(--spacing-10);
-  padding: var(--spacing-6) var(--spacing-10);
-  border-radius: var(--radius-control);
-  color: var(--text);
-  text-decoration: none;
   font-size: var(--text-sm);
-  font-weight: 400;
   line-height: 1.43;
-  transition: background var(--dur-fast) var(--ease);
 }
-.fl-nav-item:hover { background: var(--surface-2); }
-.fl-nav-item.is-active { background: var(--surface-2); font-weight: 500; }
+.fl-nav-item.d-menu-active {
+  background: var(--surface-2);
+  color: var(--text);
+  box-shadow: none;
+  font-weight: 500;
+}
 
 .fl-collapse { margin-top: auto; }
 
@@ -103,7 +99,7 @@ body.fl-body {
   .fl-shell, .fl-shell[data-collapsed="false"] { grid-template-columns: var(--sidebar-w-collapsed) 1fr; }
   .fl-brand-text, .fl-nav-label { display: none; }
   .fl-brand, .fl-nav-item { justify-content: center; padding: var(--spacing-6); }
-  .fl-collapse { display: none; }
+  .fl-sidebar .fl-collapse { display: none; }
 }
 
 /* ---- Main Canvas ---- */
@@ -130,27 +126,12 @@ body.fl-body {
 .fl-content {
   flex: 1;
   padding: var(--spacing-16) var(--spacing-20) 48px;
-  max-width: 960px;
+  max-width: 768px;
   width: 100%;
   box-sizing: border-box;
   margin: 0 auto;
 }
 .fl-content:focus { outline: none; }
-
-.fl-iconbtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border: none;
-  border-radius: var(--radius-control);
-  background: transparent;
-  color: var(--text);
-  cursor: pointer;
-  transition: background var(--dur-fast) var(--ease);
-}
-.fl-iconbtn:hover { background: var(--surface-2); }
 
 /* Icons: Lucide SVGs drawn as a mask so they follow the text color. */
 .fl-icon {
@@ -193,7 +174,7 @@ body.fl-body {
 .fl-legacy textarea {
   background: var(--surface);
   color: var(--text);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: var(--radius-control);
   padding: var(--spacing-6) var(--spacing-10);
   font-family: var(--font-ui);
@@ -205,7 +186,7 @@ body.fl-body {
 .fl-legacy .dt-button {
   background: var(--surface);
   color: var(--text);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: var(--radius-control);
   padding: var(--spacing-6) var(--spacing-12);
   font-family: var(--font-ui);
@@ -231,13 +212,13 @@ body.fl-body {
 .fl-legacy table th {
   color: var(--text-muted);
   font-weight: 500;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--line);
   padding: var(--spacing-10) var(--spacing-8);
   text-align: left;
 }
 .fl-legacy table.dataTable tbody td,
 .fl-legacy table td {
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--line);
   padding: var(--spacing-10) var(--spacing-8);
   background: transparent;
 }
@@ -268,13 +249,13 @@ body.fl-body {
 .fl-legacy .dataTables_wrapper .dataTables_paginate .paginate_button.current {
   background: var(--surface-2) !important;
   color: var(--text) !important;
-  border: 1px solid var(--border) !important;
+  border: 1px solid var(--line) !important;
   font-weight: 500;
 }
 .fl-legacy .flash-notice {
   background: var(--surface-sidebar);
   color: var(--text);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: var(--radius-card);
   padding: var(--spacing-10) var(--spacing-16);
   margin-bottom: var(--spacing-16);
@@ -304,7 +285,7 @@ body.fl-body {
   color: var(--text);
   font-size: var(--text-sm);
   font-weight: 400;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
 }
 
 .fl-muted { color: var(--text-muted); font-size: var(--text-sm); }
@@ -312,7 +293,7 @@ body.fl-body {
 /* Flat cards: 1px hairline border, zero shadow */
 .fl-card {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: var(--radius-card);
   padding: var(--spacing-16);
 }
@@ -326,7 +307,7 @@ body.fl-body {
 .fl-hero {
   background: var(--surface-sidebar);
   color: var(--text);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: var(--radius-card);
   padding: var(--spacing-20);
   display: flex;
@@ -344,50 +325,11 @@ body.fl-body {
   letter-spacing: 0.04em;
 }
 .fl-hero-meta { margin: 0 0 var(--spacing-6); font-size: var(--text-sm); color: var(--text-muted); }
-.fl-progress {
-  width: 100%;
-  max-width: 480px;
-  height: 6px;
-  border-radius: var(--radius-pill);
-  background: var(--border);
-  overflow: hidden;
-  margin-bottom: var(--spacing-8);
-}
-.fl-progress span { display: block; height: 100%; background: var(--text); border-radius: var(--radius-pill); }
+.fl-progress { width: 100%; max-width: 480px; margin-bottom: var(--spacing-8); }
 
-/* Buttons: 10px radius, restrained achromatic styling */
-.fl-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-8);
-  min-height: 36px;
-  padding: 0 var(--spacing-16);
-  border-radius: var(--radius-control);
-  font-weight: 500;
-  font-size: var(--text-sm);
-  text-decoration: none;
-  border: 1px solid var(--border);
-  cursor: pointer;
-  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
-}
-.fl-btn-primary {
-  background: var(--color-graphite-ink);
-  color: var(--color-pure-white);
-  border-color: var(--color-graphite-ink);
-}
-.fl-btn-primary:hover { opacity: 0.88; }
-.fl-btn-light {
-  background: var(--surface);
-  color: var(--text);
-  border-color: var(--border);
-}
-.fl-btn-light:hover { background: var(--surface-2); }
-.fl-btn-secondary {
-  background: var(--surface);
-  color: var(--text);
-  border-color: var(--border);
-}
-.fl-btn-secondary:hover { background: var(--surface-2); }
+/* Button sizing on top of daisyUI */
+.fl-btn { gap: var(--spacing-8); font-size: var(--text-sm); font-weight: 500; }
+.fl-btn:not(.d-btn-primary) { --d-btn-bg: var(--surface); --d-btn-border: var(--line); }
 
 /* Stats grid: flat hairline cards */
 .fl-stats {
@@ -395,7 +337,7 @@ body.fl-body {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--spacing-12);
 }
 .fl-stat {
@@ -407,7 +349,7 @@ body.fl-body {
   row-gap: var(--spacing-6);
   padding: var(--spacing-16);
   border-radius: var(--radius-card);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   background: var(--surface);
   color: var(--text);
 }
@@ -415,12 +357,12 @@ body.fl-body {
 .fl-stat-label { grid-area: label; font-weight: 500; font-size: var(--text-sm); color: var(--text-muted); }
 .fl-stat-count { grid-area: count; font-size: var(--text-2xl); font-weight: 600; line-height: 1.2; color: var(--text); }
 
-.fl-two-col { display: grid; grid-template-columns: 3fr 2fr; gap: var(--section-gap); }
+.fl-two-col { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--section-gap); }
 .fl-two-col .fl-card { display: flex; flex-direction: column; }
 .fl-chart { position: relative; flex: 1; min-height: 220px; }
 
 .fl-recent { list-style: none; margin: 0 0 var(--spacing-12); padding: 0; display: flex; flex-direction: column; gap: var(--spacing-6); }
-.fl-recent li { border-bottom: 1px solid var(--border); }
+.fl-recent li { border-bottom: 1px solid var(--line); }
 .fl-recent li:last-child { border-bottom: 0; }
 .fl-recent a {
   display: flex;
@@ -456,15 +398,13 @@ body.fl-body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fl-shell, .fl-nav-item, .fl-btn, .fl-iconbtn, .fl-brand, .fl-recent a { transition: none; }
+  .fl-shell, .fl-recent a { transition: none; }
 }
 
 /* Restate link colors so Lute's global link rules don't override our shell. */
-a.fl-brand:link, a.fl-brand:visited { color: var(--text); }
 a.fl-nav-item:link, a.fl-nav-item:visited { color: var(--text); }
 a.fl-link:link, a.fl-link:visited { color: var(--text-muted); }
 a.fl-link:hover { color: var(--text); }
 .fl-recent a:link, .fl-recent a:visited { color: var(--text); }
-a.fl-btn-primary:link, a.fl-btn-primary:visited { color: var(--color-pure-white); }
-a.fl-btn-light:link, a.fl-btn-light:visited { color: var(--text); }
-a.fl-btn-secondary:link, a.fl-btn-secondary:visited { color: var(--text); }
+a.d-btn:link, a.d-btn:visited, a.d-btn:hover { color: var(--text); text-decoration: none; }
+a.d-btn-primary:link, a.d-btn-primary:visited, a.d-btn-primary:hover { color: var(--bg); }

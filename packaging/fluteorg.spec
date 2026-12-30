@@ -1,9 +1,11 @@
 # PyInstaller spec for fluteorg.  Build with:  invoke desktop-build
-# (a one-folder bundle; installers wrap this folder per OS).
-import sys
+# (a one-folder bundle that the Windows installer wraps).
+import os
 from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
 ROOT = os.path.abspath(os.path.join(SPECPATH, ".."))
+if not os.path.exists(os.path.join(ROOT, "desktop", "ui", "static", "css", "app.css")):
+    raise SystemExit("app.css is missing: run `invoke desktop-css` first.")
 
 datas = collect_data_files("lute", include_py_files=False)
 # Lute builds paths like "<pkg>/setup/../schema/x.sql".  Those only resolve
@@ -22,11 +24,6 @@ datas += [(os.path.join(ROOT, "packaging", "icons", "fluteorg.ico"), "icons")]
 hidden = collect_submodules("lute") + collect_submodules("webview")
 hidden += ["waitress", "yaml", "jaconv"]
 
-icon = {
-    "win32": "fluteorg.ico",
-    "darwin": "fluteorg.icns",
-}.get(sys.platform, "fluteorg.png")
-
 a = Analysis(
     [os.path.join(ROOT, "packaging", "launcher.py")],
     pathex=[ROOT],
@@ -42,13 +39,6 @@ exe = EXE(
     exclude_binaries=True,
     name="fluteorg",
     console=False,  # no terminal window for end users
-    icon=os.path.join(ROOT, "packaging", "icons", icon),
+    icon=os.path.join(ROOT, "packaging", "icons", "fluteorg.ico"),
 )
 coll = COLLECT(exe, a.binaries, a.datas, name="fluteorg")
-if sys.platform == "darwin":
-    app = BUNDLE(
-        coll,
-        name="fluteorg.app",
-        icon=os.path.join(ROOT, "packaging", "icons", "fluteorg.icns"),
-        bundle_identifier="org.fluteorg.app",
-    )

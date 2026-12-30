@@ -11,7 +11,7 @@ Memakai SemVer. Sebelum 1.0, setiap tema besar menaikkan angka minor (`0.x.0`) d
 
 | Versi | Tema | Status |
 |---|---|---|
-| 0.1.0 | Fondasi desktop shell | Kode ada, belum diverifikasi untuk rilis |
+| 0.1.0 | Fondasi desktop shell | Selesai |
 | 0.2.0 | Identitas Fluteorg dan UI baru | Sedang dikerjakan |
 | 0.3.0 | Offline penuh | Direncanakan |
 | 0.4.0 | Mesin kamus lokal | Direncanakan |
@@ -32,27 +32,29 @@ Sudah ada di repo:
 - Spec PyInstaller, skrip Inno Setup, workflow build Windows.
 
 Sisa sebelum diberi tag:
-- [ ] Jalankan workflow `desktop-build` dan pastikan installer `.exe` terbentuk.
-- [ ] Uji installer di Windows bersih tanpa Python.
+- [x] Jalankan workflow `desktop-build` dan pastikan installer `.exe` terbentuk.
+- [x] Uji installer di Windows bersih tanpa Python.
 - [x] Perbaiki `ci.yml`: hanya berjalan untuk `develop`/`master`, padahal branch utama `main`.
-- [ ] Keluarkan `packaging/Output/*.exe` dan `test_data/` dari Git, lalu masukkan ke `.gitignore`.
+- [x] Keluarkan `packaging/Output/*.exe` dan `test_data/` dari Git, lalu masukkan ke `.gitignore`.
 
 ## 0.2.0: Identitas Fluteorg dan UI baru
 
 - [x] Ganti ikon aplikasi, installer, jendela, dan favicon dengan ikon seruling hijau.
-- [ ] Pasang Tailwind CSS v4 (CLI mandiri) dan daisyUI v5, versi dikunci; tambah perintah `invoke desktop-css` dan langkahnya di CI (ADR 0004).
-- [ ] Pindahkan sidebar, topbar, dan Beranda ke komponen daisyUI dengan ikon Lucide.
+- [x] Pasang Tailwind CSS v4 (CLI mandiri) dan daisyUI v5, versi dikunci; tambah perintah `invoke desktop-css` dan langkahnya di CI (ADR 0004).
+- [x] Pindahkan sidebar, topbar, dan Beranda ke komponen daisyUI dengan ikon Lucide.
 - [x] Tulis ulang `tokens.css` mengikuti PRD bagian 8 (gaya ChatGPT: netral, garis tipis, tanpa bayangan).
 - [x] Sidebar 260px tanpa logo, font sistem untuk UI.
-- [ ] Kolom konten 768px (saat ini 960px).
+- [x] Kolom konten 768px.
 - [x] Beranda disesuaikan dengan gaya baru.
 - [x] Perbaiki `tests/unit/desktop/test_tokens.py`: tes mengikuti token baru (`var()`).
-- [ ] Pindahkan warna yang ditulis langsung di `lute-redesign.css` ke `tokens.css`.
-- [ ] Pindahkan `DESIGN.md` baru dari root ke `docs/DESIGN.md`, menggantikan versi lama.
+- [x] Pindahkan warna yang ditulis langsung di `lute-redesign.css` ke `tokens.css`.
+- [x] Pindahkan `DESIGN.md` baru dari root ke `docs/DESIGN.md`, menggantikan versi lama.
 - [ ] Setujui ADR 0002 (nama folder data `Fluteorg`).
-- [ ] Hapus sisa paket non-Windows: `packaging/linux/`, `fluteorg.icns`, dan bagian macOS di spec PyInstaller.
+- [x] Hapus sisa paket non-Windows: `packaging/linux/`, `fluteorg.icns`, dan bagian macOS di spec PyInstaller.
 
 **Lulus jika:** tidak ada sisa warna indigo, kontras memenuhi WCAG AA di kedua tema (tes token), ikon tajam di 16px sampai 256px.
+
+Belum lulus: seruling kurang jelas pada ikon 16–32px, dan tampilan baru belum diperiksa di Windows.
 
 ## 0.3.0: Offline penuh
 

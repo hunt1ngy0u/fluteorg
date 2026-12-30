@@ -108,6 +108,7 @@ These come from PRD section 6.1 and must always hold:
 - Use daisyUI components and Tailwind utilities before writing custom CSS. Use a custom daisyUI theme mapped to `tokens.css`, never a built-in theme.
 - Icons come from Lucide only, stored locally. Do not add React or another UI or icon library without an ADR.
 - Never edit the compiled `app.css` by hand. No Tailwind or daisyUI CDN.
+- daisyUI classes use the `d-` prefix. Read the implementation notes in ADR 0004 before adding a component.
 - Every interactive element must be reachable by keyboard and show a visible focus state.
 - Text contrast must meet WCAG AA.
 - Do not add a login, sign-up, paywall, checkout, streak, or leaderboard screen. These are out of scope.

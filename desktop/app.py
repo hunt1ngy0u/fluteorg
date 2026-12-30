@@ -129,7 +129,7 @@ def selftest(base):
     try:
         rt = bootstrap(base, guard)
         resp = requests.get(rt.server.url, timeout=20)
-        css = requests.get(rt.server.url + "fluteorg-static/css/shell.css", timeout=20)
+        css = requests.get(rt.server.url + "fluteorg-static/css/app.css", timeout=20)
         shell = 'class="fl-shell"' in resp.text
         rt.server.stop()
         db_ok = (Path(base) / "lute.db").exists()

@@ -55,6 +55,7 @@
     })();
   </script>
   <link rel="stylesheet" type="text/css" href="{{ url_for('fluteorg_ui.static', filename='css/tokens.css') }}" />
+  <link rel="stylesheet" type="text/css" href="{{ url_for('fluteorg_ui.static', filename='css/app.css') }}" />
   <link rel="stylesheet" type="text/css" href="{{ url_for('fluteorg_ui.static', filename='css/shell.css') }}" />
   <link rel="stylesheet" type="text/css" href="{{ url_for('fluteorg_ui.static', filename='css/lute-redesign.css') }}" />
 
@@ -67,17 +68,17 @@
 <div class="fl-shell" id="fl-shell">
   <aside class="fl-sidebar">
     <nav aria-label="Main">
-      <ul class="fl-nav">
+      <ul class="d-menu fl-nav">
         {% for item in fl_nav %}
         <li>
-          <a class="fl-nav-item{% if item.active %} is-active{% endif %}" href="{{ item.href }}" title="{{ item.label }}"{% if item.active %} aria-current="page"{% endif %}>
+          <a class="fl-nav-item{% if item.active %} d-menu-active{% endif %}" href="{{ item.href }}" title="{{ item.label }}"{% if item.active %} aria-current="page"{% endif %}>
             {{ fl_icon(item.icon) }}<span class="fl-nav-label">{{ item.label }}</span>
           </a>
         </li>
         {% endfor %}
       </ul>
     </nav>
-    <button type="button" class="fl-iconbtn fl-collapse" id="fl-collapse" aria-label="{{ fl_t('toggle_sidebar') }}" title="{{ fl_t('toggle_sidebar') }}">
+    <button type="button" class="d-btn d-btn-ghost d-btn-square d-btn-sm fl-collapse" id="fl-collapse" aria-label="{{ fl_t('toggle_sidebar') }}" title="{{ fl_t('toggle_sidebar') }}">
       {{ fl_icon('panel-left') }}
     </button>
   </aside>
@@ -87,7 +88,7 @@
       <h1 class="fl-page-title" id="luteTitle">
         {% if self.header() | trim %}{% block header %}{% endblock %}{% else %}{{ fl_page_title }}{% endif %}
       </h1>
-      <button type="button" class="fl-iconbtn" id="fl-theme" aria-label="{{ fl_t('toggle_theme') }}" title="{{ fl_t('toggle_theme') }}">
+      <button type="button" class="d-btn d-btn-ghost d-btn-square d-btn-sm" id="fl-theme" aria-label="{{ fl_t('toggle_theme') }}" title="{{ fl_t('toggle_theme') }}">
         {{ fl_icon('sun-moon') }}
       </button>
     </header>
@@ -115,7 +116,7 @@
           <h3 id="fl-help-title">{{ fl_t('menu_help') }}</h3>
           <p>{{ fl_t('help_desc') }}</p>
         </div>
-        <button type="button" class="fl-btn fl-btn-secondary" id="fl-open-logs">{{ fl_t('menu_open_logs') }}</button>
+        <button type="button" class="d-btn fl-btn" id="fl-open-logs">{{ fl_t('menu_open_logs') }}</button>
       </section>
       {% endif %}
     </main>

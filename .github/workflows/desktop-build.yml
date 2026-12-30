@@ -1,6 +1,5 @@
 # Builds, tests and packages fluteorg for Windows (installer .exe).
-# macOS and Linux are paused for now: see packaging/linux/build_deb.sh and the
-# notes in docs/CHANGELOG.md to bring them back.
+# Windows only (PRD section 5).
 # Run it from the Actions tab ("Run workflow"), or push a tag like v0.1.0.
 name: desktop-build
 
@@ -41,6 +40,9 @@ jobs:
           python -m pip install -e . pywebview pyinstaller pytest requests pyyaml
           # upstream conftest needs a test config
           printf 'ENV: dev\nDBNAME: test_lute.db\nDATAPATH: %s\n' "$RUNNER_TEMP/lute_test_data" > lute/config/config.yml
+
+      - name: Build stylesheet
+        run: python scripts/build_css.py
 
       - name: Test
         run: python -m pytest tests/unit/desktop tests/integration/desktop -q

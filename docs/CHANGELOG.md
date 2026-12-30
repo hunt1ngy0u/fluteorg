@@ -13,3 +13,5 @@
 - feat: new look (M2, first slice): sidebar and topbar on every page, light and dark theme, new Home page with "Continue reading", word-status cards, 14-day activity chart and recent texts. The old book list is now "My texts". (F-DASH-01, F-DASH-02, F-DASH-03, F-SET-01)
 - feat: fonts, icons and charts are bundled; no internet needed to display any page.
 - build: CI actions updated to versions that run on Node 24 (checkout v6, setup-python v6, upload-artifact v7).
+- feat: Home, sidebar and topbar now use daisyUI components; narrower 768px content column.
+- build: stylesheet compiled with Tailwind CSS and daisyUI; non-Windows packaging removed.

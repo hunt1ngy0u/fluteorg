@@ -1,0 +1,44 @@
+/* Source for static/css/app.css. Build with: invoke desktop-css
+ * No preflight: it would break the Lute pages that are not redesigned yet.
+ * daisyUI is prefixed "d-" because Lute already styles .btn and .menu. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../templates/**/*.html";
+
+@plugin "./vendor/daisyui.mjs" {
+  themes: false;
+  include: button, card, menu, progress, badge;
+  prefix: "d-";
+}
+
+@plugin "./vendor/daisyui-theme.mjs" {
+  name: "fluteorg";
+  default: true;
+  --color-base-100: var(--bg);
+  --color-base-200: var(--surface-sidebar);
+  --color-base-300: var(--border-strong);
+  --color-base-content: var(--text);
+  --color-primary: var(--brand-600);
+  --color-primary-content: var(--bg);
+  --color-secondary: var(--surface-sidebar);
+  --color-secondary-content: var(--text);
+  --color-accent: var(--brand-accent);
+  --color-accent-content: var(--bg);
+  --color-neutral: var(--brand-600);
+  --color-neutral-content: var(--bg);
+  --color-info: var(--text-muted);
+  --color-info-content: var(--bg);
+  --color-success: var(--text-muted);
+  --color-success-content: var(--bg);
+  --color-warning: var(--text-muted);
+  --color-warning-content: var(--bg);
+  --color-error: var(--text);
+  --color-error-content: var(--bg);
+  --radius-selector: var(--radius-control);
+  --radius-field: var(--radius-control);
+  --radius-box: var(--radius-card);
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}

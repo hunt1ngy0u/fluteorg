@@ -154,6 +154,8 @@ cython_debug/
 # fluteorg build output
 dist/
 build/
+.cache/
+desktop/ui/static/css/app.css
 
 # fluteorg: PyInstaller spec is source, not build output
 !packaging/*.spec

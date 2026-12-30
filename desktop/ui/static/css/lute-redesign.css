@@ -57,7 +57,7 @@ body.fl-bare a:hover {
   padding: 6px 12px;
   margin-right: 8px;
   margin-top: 8px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--text);
@@ -80,7 +80,7 @@ body.fl-bare select,
 body.fl-bare textarea {
   background: var(--surface) !important;
   color: var(--text) !important;
-  border: 1px solid var(--border) !important;
+  border: 1px solid var(--line) !important;
   border-radius: var(--radius-control) !important;
   padding: 6px 10px;
   font-family: var(--font-ui);
@@ -118,7 +118,7 @@ body.fl-bare input[type="button"],
 body.fl-bare button[type="submit"] {
   background-color: var(--surface);
   color: var(--text);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: var(--radius-control);
   padding: 6px 12px;
   font-family: var(--font-ui);
@@ -167,7 +167,7 @@ body.fl-bare button[type="submit"]:hover {
 .fl-legacy .dt-button-collection {
   background-color: var(--surface) !important;
   color: var(--text) !important;
-  border: 1px solid var(--border) !important;
+  border: 1px solid var(--line) !important;
   border-radius: var(--radius-control) !important;
   box-shadow: none !important;
   padding: 4px !important;
@@ -213,7 +213,7 @@ body.fl-bare button[type="submit"]:hover {
 .fl-legacy table.settingstable td,
 .fl-legacy table#shortcutstable td,
 .fl-legacy table#shortcutstable th {
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--line);
   padding: var(--spacing-12) var(--spacing-8);
   vertical-align: middle;
   font-size: var(--text-sm);
@@ -248,14 +248,14 @@ body.fl-bare button[type="submit"]:hover {
   color: var(--text-muted);
   font-weight: 500;
   font-size: var(--text-xs);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--line);
   padding: var(--spacing-10) var(--spacing-8);
   background: transparent;
 }
 
 .fl-legacy table.dataTable tbody td,
 .fl-legacy table td {
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--line);
   padding: var(--spacing-10) var(--spacing-8);
   background: transparent;
 }
@@ -294,7 +294,7 @@ body.fl-bare button[type="submit"]:hover {
 .fl-legacy .dataTables_wrapper .dataTables_paginate .paginate_button.current {
   background: var(--surface-2) !important;
   color: var(--text) !important;
-  border: 1px solid var(--border) !important;
+  border: 1px solid var(--line) !important;
   font-weight: 500;
 }
 
@@ -330,7 +330,7 @@ body.fl-bare button[type="submit"]:hover {
 .flash-notice {
   background: var(--surface-sidebar);
   color: var(--text);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: var(--radius-card);
   padding: var(--spacing-10) var(--spacing-16);
   margin-bottom: var(--spacing-16);
@@ -340,7 +340,7 @@ body.fl-bare button[type="submit"]:hover {
 .fl-help-section {
   margin-top: var(--section-gap);
   padding-top: var(--section-gap);
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -361,7 +361,7 @@ body.fl-bare button[type="submit"]:hover {
 
 /* ---- Tagify & jQuery UI Overrides ---- */
 .tagify {
-  border: 1px solid var(--border) !important;
+  border: 1px solid var(--line) !important;
   border-radius: var(--radius-control) !important;
   background: var(--surface) !important;
   color: var(--text) !important;
@@ -378,7 +378,7 @@ body.fl-bare button[type="submit"]:hover {
 .ui-dialog {
   background: var(--surface) !important;
   color: var(--text) !important;
-  border: 1px solid var(--border) !important;
+  border: 1px solid var(--line) !important;
   border-radius: var(--radius-card) !important;
   box-shadow: none !important;
   font-family: var(--font-ui) !important;
@@ -387,7 +387,7 @@ body.fl-bare button[type="submit"]:hover {
   background: var(--surface-sidebar) !important;
   color: var(--text) !important;
   border: none !important;
-  border-bottom: 1px solid var(--border) !important;
+  border-bottom: 1px solid var(--line) !important;
   border-radius: var(--radius-card) var(--radius-card) 0 0 !important;
 }
 
@@ -407,19 +407,19 @@ body.fl-bare button[type="submit"]:hover {
 #read_pane_right {
   background: var(--surface-sidebar);
   color: var(--text);
-  border-left: 1px solid var(--border);
+  border-left: 1px solid var(--line);
 }
 
 #reading-header {
   background: var(--bg) !important;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--line);
 }
 
 .reading_header_left .hamburger {
   background-color: var(--text) !important;
 }
 .hamburger-btn {
-  border-color: var(--border) !important;
+  border-color: var(--line) !important;
 }
 
 .lutelogo_small {
@@ -444,13 +444,13 @@ body.fl-bare button[type="submit"]:hover {
 #reading_menu {
   background: var(--surface-sidebar) !important;
   color: var(--text) !important;
-  border-right: 1px solid var(--border);
+  border-right: 1px solid var(--line);
   box-shadow: none !important;
 }
 
 .reading_menu_logo_container {
   background: var(--surface-sidebar) !important;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--line);
 }
 
 #reading_menu a,
@@ -468,22 +468,22 @@ body.fl-bare button[type="submit"]:hover {
 }
 
 /* Calm, readable word status highlights in dark mode */
-:root[data-theme="dark"] span.status0 { background-color: rgba(255, 255, 255, 0.08); color: var(--text); }
-:root[data-theme="dark"] span.status1 { background-color: rgba(239, 68, 68, 0.24); color: var(--text); }
-:root[data-theme="dark"] span.status2 { background-color: rgba(245, 158, 11, 0.24); color: var(--text); }
-:root[data-theme="dark"] span.status3 { background-color: rgba(234, 179, 8, 0.20); color: var(--text); }
-:root[data-theme="dark"] span.status4 { background-color: rgba(34, 197, 94, 0.22); color: var(--text); }
-:root[data-theme="dark"] span.status5 { background-color: rgba(59, 130, 246, 0.22); color: var(--text); }
+:root[data-theme="dark"] span.status0 { background-color: var(--reader-status-0); color: var(--text); }
+:root[data-theme="dark"] span.status1 { background-color: var(--reader-status-1); color: var(--text); }
+:root[data-theme="dark"] span.status2 { background-color: var(--reader-status-2); color: var(--text); }
+:root[data-theme="dark"] span.status3 { background-color: var(--reader-status-3); color: var(--text); }
+:root[data-theme="dark"] span.status4 { background-color: var(--reader-status-4); color: var(--text); }
+:root[data-theme="dark"] span.status5 { background-color: var(--reader-status-5); color: var(--text); }
 
 /* Dictionary Tabs (#dicttabs, #dict-menu-container, .dict-btn) */
 #dicttabs {
   background-color: var(--surface-sidebar) !important;
-  border-bottom: 1px solid var(--border) !important;
+  border-bottom: 1px solid var(--line) !important;
   padding: 6px 8px 0 !important;
 }
 
 #dict-menu-container {
-  border: 1px solid var(--border) !important;
+  border: 1px solid var(--line) !important;
   border-bottom: none !important;
   border-radius: var(--radius-control) var(--radius-control) 0 0 !important;
   background: var(--surface-sidebar) !important;
@@ -526,6 +526,6 @@ body.fl-bare button[type="submit"]:hover {
 
 #audio-player-container {
   background: var(--surface-sidebar) !important;
-  border: 1px solid var(--border) !important;
+  border: 1px solid var(--line) !important;
   border-radius: var(--radius-card) !important;
 }

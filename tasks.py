@@ -321,6 +321,12 @@ def full(c):  # pylint: disable=unused-argument
 
 
 @task
+def desktop_css(c):
+    "Compile the fluteorg stylesheet with Tailwind and daisyUI."
+    c.run("python scripts/build_css.py")
+
+
+@task(pre=[desktop_css])
 def desktop_start(c):
     "Start the fluteorg desktop app from source (developers only)."
     c.run("python -m desktop")
@@ -332,13 +338,13 @@ def desktop_test(c):
     c.run("pytest tests/unit/desktop tests/integration/desktop -q")
 
 
-@task
+@task(pre=[desktop_css])
 def desktop_selftest(c):
     "Headless check: start, GET /, stop.  Uses the real user data folder."
     c.run("python -m desktop --selftest")
 
 
-@task
+@task(pre=[desktop_css])
 def desktop_build(c):
     "Build the one-folder bundle with PyInstaller into dist/fluteorg."
     c.run("pyinstaller --noconfirm packaging/fluteorg.spec")
@@ -353,6 +359,7 @@ ns.add_task(test)
 ns.add_task(accept)
 ns.add_task(acceptmobile)
 ns.add_task(playwright)
+ns.add_task(desktop_css, name="desktop-css")
 ns.add_task(desktop_start, name="desktop-start")
 ns.add_task(desktop_test, name="desktop-test")
 ns.add_task(desktop_selftest, name="desktop-selftest")

@@ -35,6 +35,9 @@ jobs:
       - name: Setup config
         run: printf 'ENV: dev\nDBNAME: test_lute.db\nDATAPATH: %s\n' "$RUNNER_TEMP/lute_data" > lute/config/config.yml
 
+      - name: Build stylesheet
+        run: python scripts/build_css.py
+
       - name: Test
         env:
           MECAB_PATH: /lib/x86_64-linux-gnu/libmecab.so.2

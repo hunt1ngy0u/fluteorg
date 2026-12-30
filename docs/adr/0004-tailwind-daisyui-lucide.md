@@ -16,3 +16,9 @@ Status: accepted (owner request). Closes the open decision in ADR 0003.
 ## Consequences
 - Tailwind's base reset (preflight) can break the old Lute pages inside `.fl-legacy`. Leave preflight out until those pages are redesigned (0.7.0).
 - The build machine downloads the CLI once. This does not affect the offline rule for end users.
+
+## Implementation notes
+- daisyUI classes use the prefix `d-`, because Lute already styles `.btn` and `.menu`.
+- Lute resets `* { margin: 0; padding: 0 }` outside any cascade layer. `shell.css` restores daisyUI spacing with `revert-layer`; a new daisyUI component must be added to that selector.
+- daisyUI reads `--border` as a width, so the color token is named `--line`.
+- `static/css/app.css` is build output and is not committed. Run `invoke desktop-css` before starting from source.
